@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QUANTUM LAB 8 · Ôn tập KHTN 8 HK1</title>
+<style>
+  :root {
+    --bg: #07111a;
+    --bg-2: #0c1b29;
+    --card: #102436;
+    --card-2: #142e44;
+    --border: rgba(56, 189, 248, 0.22);
+    --text: #e6f4ff;
+    --muted: #93b4cc;
+    --cyan: #22d3ee;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --rose: #f43f5e;
+    --violet: #a78bfa;
+    --shadow: 0 18px 40px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: radial-gradient(circle at 20% 0%, #0f2c44 0%, #07111a 55%, #050b12 100%); color: var(--text); font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif; min-height: 100vh; }
+  button, input, textarea { font-family: inherit; }
+  .hidden { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 16px 40px; }
+
+  /* Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 17, 26, 0.88); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1040px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--cyan), var(--emerald));
+    display: grid; place-items: center; font-size: 20px; color: #05131c; font-weight: 800;
+    box-shadow: 0 0 18px rgba(34,211,238,0.35);
+  }
+  .brand h1 { margin: 0; font-size: 16px; letter-spacing: 0.4px; }
+  .brand small { display: block; font-size: 11px; color: var(--muted); }
+  .hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(16,36,54,0.9); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 999px; font-size: 12px; color: var(--text);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .pill.timer { border-color: rgba(245,158,11,0.55); color: #fde68a; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .btn {
+    border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+    padding: 9px 14px; border-radius: 10px; font-weight: 600; font-size: 14px;
+    cursor: pointer; transition: transform .12s ease, background .15s ease, border-color .15s ease;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--cyan); background: #183852; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-primary { background: linear-gradient(135deg, #06b6d4, #10b981); color: #04131b; border: none; }
+  .btn-primary:hover:not(:disabled) { filter: brightness(1.08); background: linear-gradient(135deg, #22d3ee, #34d399); }
+  .btn-amber { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #fff; border: none; }
+  .btn-ghost { background: transparent; border-color: rgba(148,163,184,0.28); }
+  .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+
+  /* Cards */
+  .card {
+    background: linear-gradient(180deg, rgba(16,36,54,0.95), rgba(12,27,41,0.95));
+    border: 1px solid var(--border); border-radius: 16px; padding: 20px; box-shadow: var(--shadow);
+  }
+  .hero {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center;
+    padding: 26px; margin-top: 12px;
+  }
+  @media (max-width: 780px) { .hero { grid-template-columns: 1fr; } }
+  .hero h2 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+  .grad-text { background: linear-gradient(90deg, #22d3ee, #34d399, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); margin: 0 0 14px; line-height: 1.55; }
+  .login-box { background: rgba(7,17,26,0.65); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+  .field input, .field textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: #081520; color: var(--text); font-size: 14px; outline: none;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,0.16); }
+  .err { color: #fda4af; font-size: 12px; margin-top: 6px; min-height: 16px; }
+
+  /* Grid */
+  .grid { display: grid; gap: 14px; }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 820px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+  .mode-banner {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin: 14px 0; padding: 14px 18px;
+    background: linear-gradient(120deg, rgba(6,182,212,0.16), rgba(16,185,129,0.12), rgba(245,158,11,0.12));
+    border: 1px solid rgba(34,211,238,0.35); border-radius: 14px;
+  }
+  .stage-card {
+    padding: 16px; border-radius: 14px; background: var(--card);
+    border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px;
+    transition: transform .14s ease, border-color .14s ease;
+  }
+  .stage-card:hover { transform: translateY(-2px); border-color: var(--cyan); }
+  .stage-tag { font-size: 11px; font-weight: 700; color: var(--cyan); text-transform: uppercase; letter-spacing: 0.6px; }
+  .stage-title { font-size: 16px; font-weight: 700; margin: 0; }
+  .stage-desc { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.45; flex: 1; }
+  .progress { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+  .progress > span { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); transition: width .3s ease; }
+
+  /* Quiz */
+  .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .badge { display: inline-flex; align-items: center; width: fit-content; font-size: 11px; padding: 4px 9px; border-radius: 999px; font-weight: 700; background: rgba(34,211,238,0.16); color: #a5f3fc; border: 1px solid rgba(34,211,238,0.35); }
+  .badge.emerald { background: rgba(16,185,129,0.16); color: #a7f3d0; border-color: rgba(16,185,129,0.35); }
+  .badge.amber { background: rgba(245,158,11,0.18); color: #fde68a; border-color: rgba(245,158,11,0.4); }
+  .badge.rose { background: rgba(244,63,94,0.18); color: #fecdd3; border-color: rgba(244,63,94,0.4); }
+  .q-text { font-size: 17px; line-height: 1.55; margin: 10px 0 16px; white-space: pre-line; font-weight: 600; }
+  .opts { display: grid; gap: 10px; }
+  .opt {
+    text-align: left; width: 100%; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: rgba(7,17,26,0.65); color: var(--text);
+    cursor: pointer; font-size: 15px; line-height: 1.45; display: flex; gap: 10px; align-items: flex-start;
+    transition: border-color .12s ease, background .12s ease, transform .1s ease;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--cyan); background: rgba(18,46,68,0.85); }
+  .opt-key {
+    min-width: 26px; height: 26px; border-radius: 8px; background: rgba(34,211,238,0.14);
+    color: var(--cyan); font-weight: 800; font-size: 13px; display: grid; place-items: center;
+  }
+  .opt.selected { border-color: var(--amber); background: rgba(245,158,11,0.16); }
+  .opt.correct { border-color: var(--emerald); background: rgba(16,185,129,0.2); }
+  .opt.correct .opt-key { background: var(--emerald); color: #03150e; }
+  .opt.wrong { border-color: var(--rose); background: rgba(244,63,94,0.18); }
+  .opt.wrong .opt-key { background: var(--rose); color: #fff; }
+  .exp-box {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 14px; line-height: 1.5;
+    background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.35);
+  }
+  .exp-box.wrong { background: rgba(244,63,94,0.12); border-color: rgba(244,63,94,0.35); }
+
+  /* TF */
+  .tf-item {
+    border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+    background: rgba(7,17,26,0.55); display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap;
+  }
+  .tf-text { flex: 1 1 280px; font-size: 14.5px; line-height: 1.5; }
+  .tf-btns { display: flex; gap: 8px; }
+  .tf-btn {
+    padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: #0c1f30;
+    color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .tf-btn.active-t { background: rgba(16,185,129,0.25); border-color: var(--emerald); color: #a7f3d0; }
+  .tf-btn.active-f { background: rgba(244,63,94,0.25); border-color: var(--rose); color: #fecdd3; }
+  .tf-exp { width: 100%; font-size: 13px; color: #cfe8f7; margin-top: 4px; padding-top: 6px; border-top: 1px dashed rgba(148,163,184,0.22); }
+
+  /* Boss */
+  .boss-arena {
+    display: grid; grid-template-columns: 110px 1fr; gap: 14px; align-items: center;
+    padding: 14px; border-radius: 14px; margin-bottom: 14px;
+    background: linear-gradient(120deg, rgba(244,63,94,0.16), rgba(16,36,54,0.95));
+    border: 1px solid rgba(244,63,94,0.4);
+  }
+  @media (max-width: 520px) { .boss-arena { grid-template-columns: 1fr; text-align: center; } }
+  .boss-avatar {
+    width: 96px; height: 96px; margin: 0 auto; border-radius: 20px;
+    display: grid; place-items: center; font-size: 52px;
+    background: radial-gradient(circle, rgba(244,63,94,0.32), rgba(7,17,26,0.9));
+    border: 2px solid rgba(244,63,94,0.5);
+  }
+  .shake { animation: shake .32s linear; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  .hp-bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin: 6px 0; }
+  .hp-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #ef4444, #f59e0b); transition: width .25s ease; }
+  .hearts { letter-spacing: 2px; font-size: 16px; }
+
+  /* Essay */
+  .hint-box {
+    margin-top: 10px; padding: 11px 13px; border-radius: 10px;
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35); font-size: 13.5px; line-height: 1.5;
+  }
+  .ans-box {
+    margin-top: 10px; padding: 12px 14px; border-radius: 10px; white-space: pre-line;
+    background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.38); font-size: 14px; line-height: 1.55;
+  }
+  .toast {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: #0f293e; border: 1px solid var(--cyan); color: var(--text);
+    padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow); z-index: 60; opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .toast.show { opacity: 1; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; margin: 14px 0; }
+  @media (max-width: 600px) { .stat-row { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  .stat-box { background: rgba(7,17,26,0.6); border: 1px solid var(--border); border-radius: 12px; padding: 12px; text-align: center; }
+  .stat-val { font-size: 22px; font-weight: 800; color: var(--cyan); }
+  .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .nav-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .exam-sec-title { margin: 18px 0 10px; font-size: 16px; color: var(--cyan); font-weight: 800; letter-spacing: .3px; }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand" id="btnHome">
+        <div class="brand-badge">⚛</div>
+        <div>
+          <h1>QUANTUM LAB 8</h1>
+          <small>Ôn tập KHTN 8 Cuối HK1 · 2026–2027</small>
+        </div>
+      </div>
+      <div class="hud">
+        <span class="pill timer hidden" id="stickyTimer">⏱ 60:00</span>
+        <span class="pill" id="hudStudent">Chưa đăng nhập</span>
+        <span class="pill">⭐ <strong id="hudXP">0</strong> XP</span>
+        <span class="pill">🔥 <strong id="hudCombo">0</strong></span>
+        <button class="btn btn-sm btn-ghost" id="btnSound" title="Bật/tắt âm thanh">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LOGIN -->
+    <section id="viewLogin" class="card hero">
+      <div>
+        <div class="badge" style="margin-bottom:10px;">BÀI 2 → BÀI 16 · TOÀN BỘ ĐỀ CƯƠNG</div>
+        <h2>Chinh phục <span class="grad-text">QUANTUM LAB 8</span></h2>
+        <p>Đấu trường phòng thí nghiệm dành riêng cho học sinh lớp 8 ôn kiểm tra cuối kì I môn Khoa học Tự nhiên. Hoàn thành 50 câu trắc nghiệm, 8 câu Đúng/Sai thực tế (32 nhận định), 8 bài Tự luận và hạ gục 6 Boss khoa học.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:#bae6fd;">
+          <span class="pill">🔀 Trộn câu & đáp án mỗi lượt</span>
+          <span class="pill">🔓 Mở khoá toàn bộ chặng</span>
+          <span class="pill">⚔️ 6 Boss & Combo chí mạng</span>
+        </div>
+      </div>
+      <div class="login-box">
+        <h3 style="margin:0 0 12px; font-size:16px;">Nhập hồ sơ học sinh</h3>
+        <div class="field">
+          <label for="inpName">Họ và tên học sinh</label>
+          <input id="inpName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh" maxlength="50" />
+        </div>
+        <div class="field">
+          <label for="inpClass">Lớp</label>
+          <input id="inpClass" type="text" placeholder="Ví dụ: 8A1" maxlength="16" />
+        </div>
+        <button class="btn btn-primary" id="btnEnter" style="width:100%;">🚀 Vào phòng thí nghiệm</button>
+        <div class="err" id="loginErr"></div>
+      </div>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="viewLobby" class="hidden">
+      <div class="mode-banner">
+        <div>
+          <strong style="font-size:16px;">Xin chào, <span id="greetName" class="grad-text"></span>!</strong>
+          <div style="font-size:13px; color:var(--muted);">Chọn chặng luyện tập, Đấu Boss, chế độ Full đề cương hoặc Thi thử cuối HK1.</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnStartFull">🌐 Full đề cương (58 câu)</button>
+          <button class="btn btn-amber" id="btnStartMock">⏱ Thi thử HK1 (60 phút)</button>
+          <button class="btn btn-ghost btn-sm" id="btnSwitchUser">Đổi HS</button>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box"><div class="stat-val" id="stMcq">0/50</div><div class="stat-lbl">Câu TN đã giải đúng</div></div>
+        <div class="stat-box"><div class="stat-val" id="stTf">0/8</div><div class="stat-lbl">Bài Đúng/Sai đạt chuẩn</div></div>
+        <div class="stat-box"><div class="stat-val" id="stEssay">0/8</div><div class="stat-lbl">Câu tự luận hoàn tất</div></div>
+        <div class="stat-box"><div class="stat-val" id="stBoss">0/6</div><div class="stat-lbl">Boss đã đánh bại</div></div>
+      </div>
+
+      <h3 style="margin:18px 0 10px; font-size:15px; color:var(--cyan);">CÁC CHẶNG ÔN TẬP (MỞ KHOÁ 100%)</h3>
+      <div class="grid grid-3" id="stageGrid"></div>
+
+      <h3 style="margin:22px 0 10px; font-size:15px; color:#fda4af;">ĐẤU TRƯỜNG BOSS KHOA HỌC (6 BOSS)</h3>
+      <div class="grid grid-3" id="bossGrid"></div>
+    </section>
+
+    <!-- QUIZ / FULL / BOSS -->
+    <section id="viewQuiz" class="hidden">
+      <div class="nav-footer" style="margin:0 0 12px;">
+        <button class="btn btn-sm btn-ghost" id="btnQuizBack">← Về sảnh chính</button>
+        <div id="quizModeBadge" class="badge">CHẾ ĐỘ LUYỆN TẬP</div>
+      </div>
+
+      <div id="bossArena" class="boss-arena hidden">
+        <div class="boss-avatar" id="bossEmoji">🧪</div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong id="bossName" style="font-size:17px;">Boss</strong>
+            <span class="hearts" id="playerHearts">❤️❤️❤️❤️</span>
+          </div>
+          <div style="font-size:12px; color:#fecdd3;" id="bossQuote"></div>
+          <div class="hp-bar"><span id="bossHpBar" style="width:100%;"></span></div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+            <span id="bossHpText">HP: 100/100</span>
+            <span id="bossCritText">Combo x1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="q-meta">
+          <span class="badge" id="qCounter">Câu 1 / 20</span>
+          <span class="badge emerald" id="qTopic">Chủ đề</span>
+        </div>
+        <div class="progress" style="margin-bottom:12px;"><span id="qProgBar" style="width:0%;"></span></div>
+        <div class="q-text" id="qStem"></div>
+        <div id="qBody"></div>
+        <div id="qFeedback"></div>
+        <div class="nav-footer">
+          <button class="btn btn-ghost btn-sm" id="btnRetryWrong" style="display:none;">🔁 Luyện lại câu sai</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button class="btn btn-primary" id="btnCheckTf" style="display:none;">Chấm bài Đúng/Sai</button>
+            <button class="btn btn-primary" id="btnNextQ" disabled>Câu tiếp theo →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESSAY -->
+    <section id="viewEssay" class="hidden">
+      <div class="nav-footer" style="margin:0 0 12px;">
+        <button class="btn btn-sm btn-ghost" id="btnEssayBack">← Về sảnh chính</button>
+        <span class="badge amber">CHẶNG 5 · TỰ LUẬN (CÂU 9 → CÂU 16)</span>
+      </div>
+      <div class="card">
+        <div id="essayList" class="grid" style="gap:16px;"></div>
+      </div>
+    </section>
+
+    <!-- MOCK EXAM -->
+    <section id="viewMock" class="hidden">
+      <div class="nav-footer" style="margin:0 0 12px;">
+        <button class="btn btn-sm btn-ghost" id="btnMockBack">← Thoát bài thi</button>
+        <span class="badge amber">CẤU TRÚC CHUẨN: 16 TN (4đ) · 3 Đ/S (3đ) · 2 HOÁ (2đ) + 2 LÍ (1đ)</span>
+      </div>
+      <div class="card" id="mockContent"></div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="viewResult" class="hidden">
+      <div class="card" style="text-align:center; padding:28px;">
+        <div style="font-size:54px; margin-bottom:6px;" id="resEmoji">🏆</div>
+        <h2 style="margin:0 0 6px;" id="resTitle">Hoàn thành!</h2>
+        <p style="color:var(--muted); margin:0 0 18px;" id="resSub"></p>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-val" id="resScore">0</div><div class="stat-lbl">Kết quả</div></div>
+          <div class="stat-box"><div class="stat-val" id="resPct">0%</div><div class="stat-lbl">Độ chính xác</div></div>
+          <div class="stat-box"><div class="stat-val" id="resXP">+0</div><div class="stat-lbl">XP nhận được</div></div>
+          <div class="stat-box"><div class="stat-val" id="resMaxCombo">0</div><div class="stat-lbl">Combo cao nhất</div></div>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          <button class="btn btn-primary" id="btnResRetryWrong" style="display:none;">🔁 Đánh lại câu sai</button>
+          <button class="btn btn-amber" id="btnResReplay">Chơi lại (trộn mới)</button>
+          <button class="btn btn-ghost" id="btnResLobby">Về sảnh chính</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const DATA = {
+  "title": "QUANTUM LAB 8",
+  "subtitle": "Ôn tập Kiểm tra Cuối Kì I · Khoa học Tự nhiên 8 (2026–2027)",
+  "source": "KHTN 8_DE CUONG HK1_NH 26_27_HS.pdf (Bài 2 → Bài 16)",
+  "mcqs": [
+    {
+      "id": "mcq_1",
+      "stage": 1,
+      "topic": "Phản ứng hoá học",
+      "q": "Đâu là các chất sản phẩm của phản ứng sau:\nMagnesium + Hydrochloric acid → Magnesium chloride + Hydrogen",
+      "opts": [
+        "Magnesium và hydrochloric acid.",
+        "Hydrochloric acid và magnesium chloride.",
+        "Magnesium và hydrogen.",
+        "Magnesium chloride và hydrogen."
+      ],
+      "ans": 3,
+      "exp": "Sản phẩm là các chất mới tạo thành ở bên phải mũi tên: Magnesium chloride và hydrogen."
+    },
+    {
+      "id": "mcq_2",
+      "stage": 1,
+      "topic": "Năng lượng phản ứng",
+      "q": "Phản ứng toả nhiệt là phản ứng có đặc điểm nào sau đây?",
+      "opts": [
+        "Thu nhiệt lượng từ môi trường làm môi trường lạnh đi.",
+        "Giải phóng năng lượng (dạng nhiệt) ra môi trường.",
+        "Không làm thay đổi nhiệt độ của môi trường.",
+        "Chỉ xảy ra khi đun nóng liên tục."
+      ],
+      "ans": 1,
+      "exp": "Phản ứng toả nhiệt giải phóng năng lượng dạng nhiệt ra môi trường xung quanh."
+    },
+    {
+      "id": "mcq_3",
+      "stage": 1,
+      "topic": "Năng lượng phản ứng",
+      "q": "Quá trình nào sau đây là quá trình thu nhiệt?",
+      "opts": [
+        "Đốt cháy cồn.",
+        "Quá trình quang hợp.",
+        "Đốt cháy than đá.",
+        "Đốt cháy mẩu giấy."
+      ],
+      "ans": 1,
+      "exp": "Quang hợp cần hấp thụ năng lượng ánh sáng nên là quá trình thu nhiệt; các quá trình đốt cháy đều toả nhiệt."
+    },
+    {
+      "id": "mcq_4",
+      "stage": 1,
+      "topic": "Mol và thể tích khí",
+      "q": "Ở điều kiện chuẩn (25°C và 1 bar), thể tích của 0,25 mol khí oxygen (O₂) là bao nhiêu?",
+      "opts": [
+        "6,1975 lít.",
+        "5,6 lít.",
+        "99,16 lít.",
+        "24,79 lít."
+      ],
+      "ans": 0,
+      "exp": "V = n × 24,79 = 0,25 × 24,79 = 6,1975 lít."
+    },
+    {
+      "id": "mcq_5",
+      "stage": 1,
+      "topic": "Tỉ khối chất khí",
+      "q": "Tỉ khối của khí carbon dioxide (CO₂) đối với không khí là bao nhiêu? (Biết C = 12, O = 16)",
+      "opts": [
+        "0,66.",
+        "1,52.",
+        "1,10.",
+        "2,00."
+      ],
+      "ans": 1,
+      "exp": "M(CO₂) = 12 + 32 = 44 g/mol; d(CO₂/kk) = 44 / 29 ≈ 1,52."
+    },
+    {
+      "id": "mcq_6",
+      "stage": 1,
+      "topic": "Mol và khối lượng",
+      "q": "Khối lượng của 0,4 mol sulfuric acid (H₂SO₄) là bao nhiêu? (Biết H = 1, O = 16, S = 32)",
+      "opts": [
+        "49,0 gam.",
+        "32,8 gam.",
+        "39,2 gam.",
+        "24,5 gam."
+      ],
+      "ans": 2,
+      "exp": "M(H₂SO₄) = 2×1 + 32 + 4×16 = 98 g/mol; m = 0,4 × 98 = 39,2 gam."
+    },
+    {
+      "id": "mcq_7",
+      "stage": 1,
+      "topic": "Tỉ khối chất khí",
+      "q": "Khí sulfur dioxide (SO₂) nặng hay nhẹ hơn không khí bao nhiêu lần? (Biết O = 16, S = 32)",
+      "opts": [
+        "Nặng hơn không khí khoảng 2,21 lần.",
+        "Nhẹ hơn không khí khoảng 2,21 lần.",
+        "Nặng hơn không khí khoảng 0,91 lần.",
+        "Nhẹ hơn không khí khoảng 0,91 lần."
+      ],
+      "ans": 0,
+      "exp": "M(SO₂) = 32 + 32 = 64 g/mol; d(SO₂/kk) = 64 / 29 ≈ 2,21 (nặng hơn không khí)."
+    },
+    {
+      "id": "mcq_8",
+      "stage": 1,
+      "topic": "Nồng độ dung dịch",
+      "q": "Nồng độ phần trăm (C%) của dung dịch cho biết điều gì?",
+      "opts": [
+        "Số gam chất tan có trong 100 g dung dịch.",
+        "Số gam chất tan có trong 100 g nước.",
+        "Số mol chất tan có trong 100 g dung dịch.",
+        "Số gam chất tan có trong 1 lít dung dịch."
+      ],
+      "ans": 0,
+      "exp": "C% = (m_ct / m_dd) × 100%, cho biết số gam chất tan có trong 100 g dung dịch."
+    },
+    {
+      "id": "mcq_9",
+      "stage": 1,
+      "topic": "Nồng độ dung dịch",
+      "q": "Nồng độ mol (C_M) của dung dịch cho biết điều gì?",
+      "opts": [
+        "Số gam chất tan có trong 1 lít dung dịch.",
+        "Số mol chất tan có trong 1 lít nước.",
+        "Số mol chất tan có trong 1 lít dung dịch.",
+        "Số gam chất tan có trong 100 g dung dịch."
+      ],
+      "ans": 2,
+      "exp": "C_M = n / V, cho biết số mol chất tan có trong 1 lít dung dịch."
+    },
+    {
+      "id": "mcq_10",
+      "stage": 1,
+      "topic": "Độ tan",
+      "q": "Khi sản xuất nước ngọt có gas, người ta thường nén khí carbon dioxide ở áp suất cao nhằm mục đích gì?",
+      "opts": [
+        "Tăng khả năng tan của khí carbon dioxide trong nước.",
+        "Giảm khả năng tan của khí carbon dioxide trong nước.",
+        "Làm nước ngọt có màu đẹp hơn.",
+        "Ngăn cản quá trình bay hơi của nước."
+      ],
+      "ans": 0,
+      "exp": "Tăng áp suất sẽ làm tăng độ tan của chất khí trong chất lỏng."
+    },
+    {
+      "id": "mcq_11",
+      "stage": 1,
+      "topic": "Bảo toàn khối lượng",
+      "q": "Phát biểu nào dưới đây đúng với nội dung định luật bảo toàn khối lượng?",
+      "opts": [
+        "Trong phản ứng hoá học, tổng số mol các chất tham gia bằng tổng số mol sản phẩm.",
+        "Trong phản ứng hoá học, tổng khối lượng các chất tham gia bằng tổng khối lượng các sản phẩm.",
+        "Trong phản ứng hoá học, khối lượng luôn tăng lên do có sự sắp xếp lại nguyên tử.",
+        "Tổng khối lượng chất rắn trước phản ứng luôn bằng tổng khối lượng chất rắn sau phản ứng."
+      ],
+      "ans": 1,
+      "exp": "Trong một phản ứng hoá học, tổng khối lượng của các chất sản phẩm bằng tổng khối lượng của các chất tham gia phản ứng."
+    },
+    {
+      "id": "mcq_12",
+      "stage": 1,
+      "topic": "Bảo toàn khối lượng",
+      "q": "Một thanh sắt để ngoài không khí ẩm sau một thời gian bị gỉ. So với khối lượng thanh sắt ban đầu, khối lượng vật thu được sau khi bị gỉ thay đổi như thế nào?",
+      "opts": [
+        "Giảm đi vì sắt bị ăn mòn.",
+        "Không đổi vì khối lượng được bảo toàn.",
+        "Tăng lên vì sắt đã kết hợp thêm với oxygen (và hơi nước) trong không khí.",
+        "Giảm đi vì sinh ra chất khí thoát ra."
+      ],
+      "ans": 2,
+      "exp": "Sắt phản ứng với oxygen và hơi nước trong không khí tạo gỉ sắt nên tổng khối lượng phần chất rắn tăng lên."
+    },
+    {
+      "id": "mcq_13",
+      "stage": 1,
+      "topic": "Phương trình hoá học",
+      "q": "Phương trình hóa học nào dưới đây đúng?",
+      "opts": [
+        "Zn + HCl → ZnCl + H₂.",
+        "Zn + 4HCl → ZnCl₂ + 2H₂.",
+        "Zn + 2HCl → ZnCl₂ + H₂.",
+        "2Zn + 2HCl → 2ZnCl + H₂."
+      ],
+      "ans": 2,
+      "exp": "Zn hoá trị II nên muối đúng là ZnCl₂; phương trình cân bằng là Zn + 2HCl → ZnCl₂ + H₂."
+    },
+    {
+      "id": "mcq_14",
+      "stage": 1,
+      "topic": "Phương trình hoá học",
+      "q": "Hoàn thành phương trình hoá học sau: Al + Cl₂ → AlCl₃ (t°). Tỉ lệ số mol giữa các chất trong phản ứng lần lượt là bao nhiêu?",
+      "opts": [
+        "2 : 3 : 2.",
+        "1 : 3 : 2.",
+        "2 : 1 : 2.",
+        "3 : 2 : 2."
+      ],
+      "ans": 0,
+      "exp": "2Al + 3Cl₂ → 2AlCl₃ (t°), tỉ lệ số mol là 2 : 3 : 2."
+    },
+    {
+      "id": "mcq_15",
+      "stage": 1,
+      "topic": "Hiệu suất phản ứng",
+      "q": "Một phản ứng hoá học có hiệu suất nhỏ hơn 100%. So với lượng sản phẩm tính theo phương trình hoá học (lí thuyết), lượng sản phẩm thu được trên thực tế sẽ như thế nào?",
+      "opts": [
+        "Luôn nhỏ hơn lượng tính theo lí thuyết.",
+        "Luôn lớn hơn lượng tính theo lí thuyết.",
+        "Luôn bằng đúng lượng tính theo lí thuyết.",
+        "Gấp đôi lượng tính theo lí thuyết."
+      ],
+      "ans": 0,
+      "exp": "H% = (m_thực tế / m_lí thuyết) × 100% < 100% nên lượng thực tế luôn nhỏ hơn lượng lí thuyết."
+    },
+    {
+      "id": "mcq_16",
+      "stage": 1,
+      "topic": "Tính theo PTHH",
+      "q": "Cho phương trình hoá học 2Mg + O₂ → 2MgO (t°). Nếu có 2,0 mol MgO được tạo thành thì số mol khí oxygen đã tham gia phản ứng là bao nhiêu? (Biết O = 16, Mg = 24)",
+      "opts": [
+        "1,0 mol.",
+        "2,0 mol.",
+        "3,0 mol.",
+        "4,0 mol."
+      ],
+      "ans": 0,
+      "exp": "Theo PTHH, tỉ lệ mol O₂ : MgO = 1 : 2 nên n(O₂) = 2,0 / 2 = 1,0 mol."
+    },
+    {
+      "id": "mcq_17",
+      "stage": 1,
+      "topic": "Tính theo PTHH",
+      "q": "Cho 2,4 gam Mg tác dụng hoàn toàn với dung dịch H₂SO₄ loãng theo phương trình hoá học: Mg + H₂SO₄ → MgSO₄ + H₂. Thể tích khí H₂ thoát ra ở điều kiện chuẩn (25°C, 1 bar) là bao nhiêu? (Biết H = 1, O = 16, Mg = 24, S = 32)",
+      "opts": [
+        "1,2395 lít.",
+        "2,479 lít.",
+        "4,958 lít.",
+        "24,79 lít."
+      ],
+      "ans": 1,
+      "exp": "n(Mg) = 2,4 / 24 = 0,1 mol ⇒ n(H₂) = 0,1 mol ⇒ V(H₂) = 0,1 × 24,79 = 2,479 lít."
+    },
+    {
+      "id": "mcq_18",
+      "stage": 1,
+      "topic": "Tính theo PTHH",
+      "q": "Cho 11,2 gam Fe phản ứng hoàn toàn với dung dịch HCl dư theo phương trình hoá học: Fe + 2HCl → FeCl₂ + H₂. Thể tích khí H₂ thu được ở điều kiện chuẩn (25°C, 1 bar) là bao nhiêu? (Biết H = 1, O = 16, S = 32, Fe = 56)",
+      "opts": [
+        "2,479 lít.",
+        "24,79 lít.",
+        "1,2395 lít.",
+        "4,958 lít."
+      ],
+      "ans": 3,
+      "exp": "n(Fe) = 11,2 / 56 = 0,2 mol ⇒ n(H₂) = 0,2 mol ⇒ V(H₂) = 0,2 × 24,79 = 4,958 lít."
+    },
+    {
+      "id": "mcq_19",
+      "stage": 1,
+      "topic": "Tính theo PTHH",
+      "q": "Đốt cháy hoàn toàn m gam sulfur (lưu huỳnh) trong khí oxygen dư thu được 4,958 lít khí SO₂ ở điều kiện chuẩn (25°C, 1 bar). Giá trị của m là bao nhiêu gam? (Biết O = 16, S = 32)",
+      "opts": [
+        "6,4 gam.",
+        "3,2 gam.",
+        "12,8 gam.",
+        "9,6 gam."
+      ],
+      "ans": 0,
+      "exp": "n(SO₂) = 4,958 / 24,79 = 0,2 mol ⇒ n(S) = 0,2 mol ⇒ m(S) = 0,2 × 32 = 6,4 gam."
+    },
+    {
+      "id": "mcq_20",
+      "stage": 1,
+      "topic": "Phương trình hoá học",
+      "q": "Phương trình hoá học nào dưới đây cân bằng đúng?",
+      "opts": [
+        "2Al + O₂ → Al₂O₃ (t°).",
+        "2Fe + 6HCl → 2FeCl₃ + 3H₂ (t°).",
+        "2Fe + 3Cl₂ → 2FeCl₃ (t°).",
+        "Na + 2H₂O → Na(OH)₂ + H₂."
+      ],
+      "ans": 2,
+      "exp": "2Fe + 3Cl₂ → 2FeCl₃ (t°) cân bằng đúng cả nguyên tử Fe (2) và Cl (6)."
+    },
+    {
+      "id": "mcq_21",
+      "stage": 2,
+      "topic": "Oxide",
+      "q": "Oxide là hợp chất của hai nguyên tố, trong đó có một nguyên tố là nguyên tố nào sau đây?",
+      "opts": [
+        "Hydrogen.",
+        "Oxygen.",
+        "Chlorine.",
+        "Carbon."
+      ],
+      "ans": 1,
+      "exp": "Oxide là hợp chất của hai nguyên tố, trong đó có một nguyên tố là oxygen."
+    },
+    {
+      "id": "mcq_22",
+      "stage": 2,
+      "topic": "Oxide",
+      "q": "Chất nào dưới đây là oxide?",
+      "opts": [
+        "KCl.",
+        "HNO₃.",
+        "SO₂.",
+        "Ca(OH)₂."
+      ],
+      "ans": 2,
+      "exp": "SO₂ gồm 2 nguyên tố là S và O nên là oxide."
+    },
+    {
+      "id": "mcq_23",
+      "stage": 2,
+      "topic": "Oxide",
+      "q": "Dãy chất nào dưới đây gồm toàn các oxide?",
+      "opts": [
+        "CaO, CO₂, Fe₂O₃.",
+        "NaCl, CaO, H₂O.",
+        "HCl, SO₂, CuO.",
+        "NaOH, CO₂, P₂O₅."
+      ],
+      "ans": 0,
+      "exp": "CaO, CO₂, Fe₂O₃ đều là hợp chất của oxygen với một nguyên tố khác."
+    },
+    {
+      "id": "mcq_24",
+      "stage": 2,
+      "topic": "Phân loại Oxide",
+      "q": "Dãy các chất nào dưới đây đều là oxide base?",
+      "opts": [
+        "CaO, CuO, Fe₂O₃.",
+        "SO₂, CO₂, P₂O₅.",
+        "CaO, Na₂O, Al₂O₃.",
+        "NO, CO, CuO."
+      ],
+      "ans": 0,
+      "exp": "CaO, CuO, Fe₂O₃ đều là oxide base (tác dụng với acid tạo muối và nước)."
+    },
+    {
+      "id": "mcq_25",
+      "stage": 2,
+      "topic": "Phân loại Oxide",
+      "q": "Dãy các chất nào dưới đây đều là oxide acid?",
+      "opts": [
+        "Na₂O, K₂O, BaO.",
+        "SO₂, P₂O₅, CO₂.",
+        "ZnO, Al₂O₃, CO.",
+        "NO, CO, SO₃."
+      ],
+      "ans": 1,
+      "exp": "SO₂, P₂O₅, CO₂ đều là oxide acid."
+    },
+    {
+      "id": "mcq_26",
+      "stage": 2,
+      "topic": "Oxide acid",
+      "q": "Acid tương ứng của CO₂ là gì?",
+      "opts": [
+        "H₂SO₄.",
+        "H₃PO₄.",
+        "HNO₃.",
+        "H₂CO₃."
+      ],
+      "ans": 3,
+      "exp": "CO₂ + H₂O ⇌ H₂CO₃ (carbonic acid)."
+    },
+    {
+      "id": "mcq_27",
+      "stage": 2,
+      "topic": "Muối",
+      "q": "Chất nào dưới đây thuộc loại muối?",
+      "opts": [
+        "CaCl₂.",
+        "Ca(OH)₂.",
+        "Fe₂O₃.",
+        "H₂SO₄."
+      ],
+      "ans": 0,
+      "exp": "CaCl₂ gồm ion kim loại Ca²⁺ liên kết với gốc acid Cl⁻ nên là muối."
+    },
+    {
+      "id": "mcq_28",
+      "stage": 2,
+      "topic": "Muối",
+      "q": "Cho dãy các chất gồm KCl, Cu(OH)₂, BaO, MgCO₃, ZnCl₂, KOH, CuSO₄ và NH₄NO₃. Số lượng muối có trong dãy chất này là bao nhiêu?",
+      "opts": [
+        "3 chất.",
+        "4 chất.",
+        "5 chất.",
+        "6 chất."
+      ],
+      "ans": 2,
+      "exp": "5 muối gồm: KCl, MgCO₃, ZnCl₂, CuSO₄, NH₄NO₃."
+    },
+    {
+      "id": "mcq_29",
+      "stage": 2,
+      "topic": "Danh pháp muối",
+      "q": "Hợp chất có công thức hoá học Na₂SO₄ có tên gọi theo danh pháp hoá học là gì?",
+      "opts": [
+        "Potassium sulfate.",
+        "Sodium sulfite.",
+        "Sodium sulfuric.",
+        "Sodium sulfate."
+      ],
+      "ans": 3,
+      "exp": "Na là sodium, gốc SO₄ là sulfate → Sodium sulfate."
+    },
+    {
+      "id": "mcq_30",
+      "stage": 2,
+      "topic": "Tính tan của muối",
+      "q": "Muối nào dưới đây tan tốt trong nước ở điều kiện thường?",
+      "opts": [
+        "KCl.",
+        "BaCO₃.",
+        "CaCO₃.",
+        "AgCl."
+      ],
+      "ans": 0,
+      "exp": "Các muối của potassium (K) đều tan tốt trong nước; BaCO₃, CaCO₃, AgCl đều không tan."
+    },
+    {
+      "id": "mcq_31",
+      "stage": 2,
+      "topic": "Tính tan của muối",
+      "q": "Muối nào dưới đây không tan trong nước?",
+      "opts": [
+        "Ca(NO₃)₂.",
+        "BaSO₄.",
+        "CuCl₂.",
+        "KNO₃."
+      ],
+      "ans": 1,
+      "exp": "BaSO₄ là muối không tan (kết tủa trắng)."
+    },
+    {
+      "id": "mcq_32",
+      "stage": 2,
+      "topic": "Muối trong tự nhiên",
+      "q": "Trong tự nhiên, muối ăn (sodium chloride) có nhiều ở đâu?",
+      "opts": [
+        "Nước biển và mỏ muối.",
+        "Nước mưa.",
+        "Nước suối đầu nguồn.",
+        "Nước cất."
+      ],
+      "ans": 0,
+      "exp": "Muối ăn (NaCl) có nhiều trong nước biển và các mỏ muối."
+    },
+    {
+      "id": "mcq_33",
+      "stage": 2,
+      "topic": "Muối trong tự nhiên",
+      "q": "Trong tự nhiên, muối calcium carbonate có nhiều trong",
+      "opts": [
+        "nước biển.",
+        "mỏ đá vôi.",
+        "đất.",
+        "hồ nước mặn."
+      ],
+      "ans": 1,
+      "exp": "Calcium carbonate (CaCO₃) là thành phần chính của đá vôi."
+    },
+    {
+      "id": "mcq_34",
+      "stage": 2,
+      "topic": "Tính chất hoá học của muối",
+      "q": "Dung dịch muối nào sau đây tác dụng được với dung dịch hydrochloric acid?",
+      "opts": [
+        "Zn(NO₃)₂.",
+        "NaNO₃.",
+        "AgNO₃.",
+        "Cu(NO₃)₂."
+      ],
+      "ans": 2,
+      "exp": "AgNO₃ + HCl → AgCl↓ (trắng) + HNO₃."
+    },
+    {
+      "id": "mcq_35",
+      "stage": 2,
+      "topic": "Tính chất hoá học của muối",
+      "q": "Phản ứng hoá học nào dưới đây không tạo ra muối?",
+      "opts": [
+        "Kim loại tác dụng với khí oxygen.",
+        "Acid tác dụng với base.",
+        "Acid tác dụng với oxide base.",
+        "Base tác dụng với oxide acid."
+      ],
+      "ans": 0,
+      "exp": "Kim loại tác dụng với oxygen tạo thành oxide kim loại, không tạo muối."
+    },
+    {
+      "id": "mcq_36",
+      "stage": 2,
+      "topic": "Tính chất hoá học của muối",
+      "q": "Nhỏ dung dịch KOH vào ống nghiệm đựng dung dịch FeCl₃, hiện tượng quan sát được là gì?",
+      "opts": [
+        "Xuất hiện kết tủa màu đỏ nâu.",
+        "Có bọt khí không màu thoát ra.",
+        "Xuất hiện kết tủa màu xanh lam.",
+        "Không có hiện tượng gì xảy ra."
+      ],
+      "ans": 0,
+      "exp": "3KOH + FeCl₃ → Fe(OH)₃↓ (kết tủa nâu đỏ) + 3KCl."
+    },
+    {
+      "id": "mcq_37",
+      "stage": 2,
+      "topic": "Tính chất hoá học của muối",
+      "q": "Khi trộn hai dung dịch muối nào dưới đây với nhau sẽ không xuất hiện chất kết tủa?",
+      "opts": [
+        "Dung dịch BaCl₂ và dung dịch AgNO₃.",
+        "Dung dịch BaCl₂ và dung dịch Na₂SO₄.",
+        "Dung dịch Na₂CO₃ và dung dịch CaCl₂.",
+        "Dung dịch NaCl và dung dịch K₂SO₄."
+      ],
+      "ans": 3,
+      "exp": "NaCl và K₂SO₄ không tạo ra chất kết tủa, khí hay nước nên không xảy ra phản ứng."
+    },
+    {
+      "id": "mcq_38",
+      "stage": 2,
+      "topic": "Nhận biết dung dịch",
+      "q": "Trong các dung dịch có công thức hoá học dưới đây, dung dịch chất nào không làm đổi màu giấy quỳ tím?",
+      "opts": [
+        "NaCl.",
+        "HNO₃.",
+        "NaOH.",
+        "KOH."
+      ],
+      "ans": 0,
+      "exp": "NaCl là muối trung tính nên không làm đổi màu quỳ tím."
+    },
+    {
+      "id": "mcq_39",
+      "stage": 3,
+      "topic": "Áp suất",
+      "q": "Đại lượng nào dưới đây được định nghĩa là độ lớn của áp lực tính trên một đơn vị diện tích mặt bị ép?",
+      "opts": [
+        "Áp lực.",
+        "Áp suất.",
+        "Trọng lực.",
+        "Lực ma sát."
+      ],
+      "ans": 1,
+      "exp": "Áp suất p = F / S là độ lớn của áp lực trên một đơn vị diện tích bị ép."
+    },
+    {
+      "id": "mcq_40",
+      "stage": 3,
+      "topic": "Đơn vị áp suất",
+      "q": "Đơn vị đo áp suất trong hệ SI là gì?",
+      "opts": [
+        "Newton (N).",
+        "Kilogam trên mét khối (kg/m³).",
+        "Pascal (Pa).",
+        "Mét vuông (m²)."
+      ],
+      "ans": 2,
+      "exp": "Đơn vị chuẩn SI của áp suất là Pascal (Pa), với 1 Pa = 1 N/m²."
+    },
+    {
+      "id": "mcq_41",
+      "stage": 3,
+      "topic": "Áp suất",
+      "q": "Trong các biện pháp dưới đây, cách làm nào giúp tăng áp suất khi giữ nguyên độ lớn của lực ép?",
+      "opts": [
+        "Tăng diện tích bề mặt bị ép.",
+        "Giữ nguyên diện tích bề mặt bị ép và giảm lực ép.",
+        "Giảm diện tích bề mặt bị ép.",
+        "Vừa giảm lực ép vừa tăng diện tích bề mặt bị ép."
+      ],
+      "ans": 2,
+      "exp": "Vì p = F / S nên khi giữ nguyên F, giảm diện tích S sẽ làm tăng áp suất p."
+    },
+    {
+      "id": "mcq_42",
+      "stage": 3,
+      "topic": "Tính áp suất",
+      "q": "Một xe tải 4 bánh có trọng lượng 60 000 N đang đứng yên trên mặt đường nằm ngang, diện tích tiếp xúc của mỗi bánh xe với mặt đường là 0,1 m². Áp suất của xe tác dụng lên mặt đường bằng bao nhiêu?",
+      "opts": [
+        "60 000 Pa.",
+        "600 000 Pa.",
+        "20 000 Pa.",
+        "150 000 Pa."
+      ],
+      "ans": 3,
+      "exp": "Tổng diện tích 4 bánh: S = 4 × 0,1 = 0,4 m². Áp suất p = 60 000 / 0,4 = 150 000 Pa."
+    },
+    {
+      "id": "mcq_43",
+      "stage": 3,
+      "topic": "Áp lực",
+      "q": "Trường hợp nào sau đây áp lực của người lên mặt sàn là lớn nhất?",
+      "opts": [
+        "Người đứng cả hai chân nhưng tay cầm quả tạ.",
+        "Người đứng co một chân.",
+        "Người đứng cả hai chân nhưng cúi gập xuống.",
+        "Người đứng cả hai chân."
+      ],
+      "ans": 0,
+      "exp": "Áp lực bằng tổng trọng lượng đè lên sàn; khi cầm thêm quả tạ thì tổng trọng lượng (áp lực) lớn nhất."
+    },
+    {
+      "id": "mcq_44",
+      "stage": 3,
+      "topic": "Áp lực",
+      "q": "Ví dụ nào sau đây không phải là ví dụ về áp lực?",
+      "opts": [
+        "Trọng lượng của quyển sách đặt trên mặt bàn nằm ngang.",
+        "Lực của búa tác dụng vuông góc với mũ đinh.",
+        "Lực kéo vật chuyển động trên mặt sàn.",
+        "Lực mà lưỡi dao tác dụng vào vật."
+      ],
+      "ans": 2,
+      "exp": "Lực kéo vật chuyển động có phương song song với mặt sàn, không vuông góc với mặt bị ép."
+    },
+    {
+      "id": "mcq_45",
+      "stage": 3,
+      "topic": "Áp suất chất lỏng",
+      "q": "Trong thực tế khi xây dựng các con đê chắn nước, phần chân đê bao giờ cũng được đắp rộng hơn so với phần mặt đê. Cấu tạo như vậy nhằm mục đích nào dưới đây?",
+      "opts": [
+        "Tiết kiệm đất đắp đê.",
+        "Làm thành mặt phẳng nghiêng, tạo điều kiện thuận lợi cho người muốn đi lên mặt đê.",
+        "Trồng cỏ lên trên đê, giữ cho đê khỏi bị lở.",
+        "Giúp phần chân đê chịu được áp suất lớn của chất lỏng ở độ sâu lớn, đảm bảo độ vững chắc cho công trình."
+      ],
+      "ans": 3,
+      "exp": "Áp suất nước tăng theo độ sâu nên chân đê phải đắp rộng để chịu lực tốt hơn."
+    },
+    {
+      "id": "mcq_46",
+      "stage": 3,
+      "topic": "Áp suất chất lỏng",
+      "q": "Khi lặn sâu xuống nước, người thợ lặn cảm nhận áp suất tác dụng lên cơ thể thay đổi như thế nào?",
+      "opts": [
+        "Giảm dần khi lặn càng sâu.",
+        "Không thay đổi theo độ sâu.",
+        "Tăng dần khi lặn càng sâu.",
+        "Chỉ xuất hiện khi chạm đáy hồ."
+      ],
+      "ans": 2,
+      "exp": "Áp suất chất lỏng p = d·h tỉ lệ thuận với độ sâu h."
+    },
+    {
+      "id": "mcq_47",
+      "stage": 3,
+      "topic": "Áp suất khí quyển",
+      "q": "Khi hút bớt không khí bên trong một vỏ hộp sữa bằng giấy, vì sao vỏ hộp bị bẹp lại?",
+      "opts": [
+        "Do lực hút từ miệng kéo trực tiếp làm các thành hộp bị biến dạng.",
+        "Do áp suất bên trong hộp tăng mạnh làm vỏ hộp bị ép bẹp lại.",
+        "Do áp suất trong hộp giảm nên áp suất khí quyển lớn hơn ép vào.",
+        "Do không khí bị hút ra làm thành hộp giấy giảm độ bền cơ học."
+      ],
+      "ans": 2,
+      "exp": "Hút bớt khí làm áp suất trong hộp giảm, áp suất khí quyển bên ngoài lớn hơn ép bẹp vỏ hộp."
+    },
+    {
+      "id": "mcq_48",
+      "stage": 3,
+      "topic": "Áp suất khí quyển",
+      "q": "Trong các hiện tượng dưới đây, hiện tượng nào không do áp suất khí quyển gây ra?",
+      "opts": [
+        "Quả bóng bàn bị bẹp, khi thả vào nước nóng lại phồng lên như cũ.",
+        "Kéo pít-tông để lấy thuốc vào xi lanh tiêm.",
+        "Hút xăng từ bình chứa của xe chảy qua vòi ra ngoài.",
+        "Dùng ống hút để hút nước từ cốc lên miệng."
+      ],
+      "ans": 0,
+      "exp": "Quả bóng bàn phồng lên trong nước nóng là do không khí bên trong giãn nở vì nhiệt."
+    },
+    {
+      "id": "mcq_49",
+      "stage": 3,
+      "topic": "Áp suất khí quyển",
+      "q": "Khi đặt ống Torricelli ở chân một quả núi, cột thủy ngân có độ cao 752 mm. Khi đặt nó ở ngọn núi, cột thủy ngân cao 708 mm. Tính độ cao của ngọn núi so với chân núi. Biết rằng cứ lên cao 12 m thì áp suất khí quyển giảm 1 mmHg.",
+      "opts": [
+        "440 m.",
+        "648 m.",
+        "366 m.",
+        "528 m."
+      ],
+      "ans": 3,
+      "exp": "Độ giảm áp suất: 752 − 708 = 44 mmHg. Độ cao ngọn núi: h = 44 × 12 = 528 m."
+    },
+    {
+      "id": "mcq_50",
+      "stage": 3,
+      "topic": "Áp suất chất lỏng",
+      "q": "Chất lỏng gây ra áp suất như thế nào đối với các bề mặt tiếp xúc?",
+      "opts": [
+        "Chỉ theo phương ngang lên thành bình chứa chất lỏng.",
+        "Theo mọi phương lên đáy bình, thành bình và các vật ở trong lòng nó.",
+        "Chỉ theo phương thẳng đứng từ dưới lên trên lên các vật trong lòng nó.",
+        "Chỉ xuất hiện tại những điểm nằm ở đáy bình chứa chất lỏng."
+      ],
+      "ans": 1,
+      "exp": "Chất lỏng gây áp suất theo mọi phương lên đáy bình, thành bình và các vật nhúng trong lòng nó."
+    }
+  ],
+  "tfs": [
+    {
+      "id": "tf_1",
+      "stage": 4,
+      "title": "Câu 1 · Tốc độ phản ứng, Acid, Base & pH",
+      "stem": "Trong đời sống và sản xuất, các kiến thức về tốc độ phản ứng, acid, base và thang pH được ứng dụng rộng rãi để giải thích hiện tượng và xử lí nhiều tình huống thực tế. Các nhận định sau đây đúng hay sai?",
+      "items": [
+        {
+          "label": "a",
+          "text": "Khi bảo quản thực phẩm trong ngăn mát tủ lạnh, thực phẩm lâu bị ôi thiu hơn so với để ở nhiệt độ phòng vì nhiệt độ thấp làm giảm tốc độ của các phản ứng phân hủy thực phẩm.",
+          "ans": true,
+          "exp": "Nhiệt độ thấp làm giảm tốc độ phản ứng phân huỷ thực phẩm."
+        },
+        {
+          "label": "b",
+          "text": "Để tẩy lớp cặn màu trắng (chứa calcium carbonate) bám lâu ngày dưới đáy ấm đun nước, người ta có thể dùng giấm ăn (chứa acetic acid) vì acid phản ứng với muối carbonate tạo thành chất tan và giải phóng khí carbon dioxide.",
+          "ans": true,
+          "exp": "Acid tác dụng với CaCO₃ tạo muối tan, H₂O và khí CO₂ thoát ra."
+        },
+        {
+          "label": "c",
+          "text": "Tất cả các base đều tan tốt trong nước tạo thành dung dịch kiềm làm giấy quỳ tím chuyển sang màu xanh.",
+          "ans": false,
+          "exp": "Nhiều base không tan trong nước (như Cu(OH)₂, Fe(OH)₃, Mg(OH)₂). Chỉ base tan (kiềm) mới đổi màu quỳ tím."
+        },
+        {
+          "label": "d",
+          "text": "Nước ép chanh tươi có giá trị pH nhỏ hơn 7, còn nước vôi trong có giá trị pH lớn hơn 7.",
+          "ans": true,
+          "exp": "Chanh có tính acid (pH < 7), nước vôi trong Ca(OH)₂ là base (pH > 7)."
+        }
+      ]
+    },
+    {
+      "id": "tf_2",
+      "stage": 4,
+      "title": "Câu 2 · Sức khoẻ & Đời sống",
+      "stem": "Trong đời sống sinh hoạt và chăm sóc sức khỏe hằng ngày, cơ thể người và nhiều vật dụng xung quanh luôn diễn ra các quá trình hóa học. Các nhận định sau đây đúng hay sai?",
+      "items": [
+        {
+          "label": "a",
+          "text": "Khi làm sữa chua, việc giữ hỗn hợp ở mức nhiệt độ ấm thích hợp giúp tốc độ lên men của vi khuẩn diễn ra nhanh hơn so với khi để ở nhiệt độ quá thấp.",
+          "ans": true,
+          "exp": "Nhiệt độ ấm thích hợp giúp vi khuẩn lactic hoạt động mạnh, tăng tốc độ lên men."
+        },
+        {
+          "label": "b",
+          "text": "Dịch vị trong dạ dày có chứa hydrochloric acid (HCl) giúp tiêu hóa thức ăn, nhưng khi tiết quá nhiều sẽ gây ra hiện tượng ợ chua.",
+          "ans": true,
+          "exp": "HCl trong dịch vị giúp tiêu hoá, dư HCl gây ợ chua và đau dạ dày."
+        },
+        {
+          "label": "c",
+          "text": "Khi bị dư acid trong dạ dày, người ta có thể uống thuốc kháng acid có thành phần chứa base không tan như magnesium hydroxide.",
+          "ans": true,
+          "exp": "Mg(OH)₂ trung hoà lượng acid HCl dư trong dạ dày."
+        },
+        {
+          "label": "d",
+          "text": "Nước bọt của người khỏe mạnh thường có độ pH khoảng 6,2 đến 7,6 nên mang tính acid mạnh giống như dịch vị dạ dày.",
+          "ans": false,
+          "exp": "pH khoảng 6,2–7,6 là môi trường gần trung tính, không phải acid mạnh."
+        }
+      ]
+    },
+    {
+      "id": "tf_3",
+      "stage": 4,
+      "title": "Câu 3 · Phân bón & Tính tan của muối",
+      "stem": "Khi lựa chọn và bón phân cho cây trồng, người nông dân cần phân biệt rõ các loại phân bón hóa học cũng như tính chất của một số muối thông dụng. Các nhận định sau đây đúng hay sai?",
+      "items": [
+        {
+          "label": "a",
+          "text": "Trong nước, muối barium sulfate (BaSO₄) là muối tan tốt nên thường được dùng làm phân bón cung cấp sulfur (lưu huỳnh) cho cây.",
+          "ans": false,
+          "exp": "BaSO₄ là muối không tan trong nước, không dùng làm phân bón."
+        },
+        {
+          "label": "b",
+          "text": "Urea ((NH₂)₂CO) và ammonium nitrate (NH₄NO₃) là những loại phân đạm phổ biến dùng để cung cấp đạm cho cây trồng.",
+          "ans": true,
+          "exp": "Cả hai đều cung cấp nguyên tố nitrogen (đạm) cho cây."
+        },
+        {
+          "label": "c",
+          "text": "Bón quá nhiều phân đạm liên tục trong thời gian dài có thể làm cây phát triển quá mức về thân lá, dễ đổ ngã và giảm khả năng chống chịu.",
+          "ans": true,
+          "exp": "Thừa đạm làm cây vống thân lá, yếu và dễ sâu bệnh."
+        },
+        {
+          "label": "d",
+          "text": "Potassium chloride (KCl) và potassium sulfate (K₂SO₄) là những loại phân kali thường dùng để bổ sung nguyên tố potassium cho cây trồng.",
+          "ans": true,
+          "exp": "KCl và K₂SO₄ đều là phân kali phổ biến."
+        }
+      ]
+    },
+    {
+      "id": "tf_4",
+      "stage": 4,
+      "title": "Câu 4 · Nguyên tố dinh dưỡng đa lượng",
+      "stem": "Trong sản xuất nông nghiệp, phân bón hóa học là nguồn cung cấp các nguyên tố dinh dưỡng thiết yếu giúp cây trồng sinh trưởng và đạt năng suất cao. Các nhận định sau đây đúng hay sai?",
+      "items": [
+        {
+          "label": "a",
+          "text": "Nhiều loại phân bón hóa học thông dụng như ammonium nitrate (NH₄NO₃), potassium chloride (KCl)… đều thuộc loại hợp chất muối.",
+          "ans": true,
+          "exp": "Đa số phân bón hoá học vô cơ như NH₄NO₃, KCl đều là muối."
+        },
+        {
+          "label": "b",
+          "text": "Phân đạm cung cấp nguyên tố nitrogen cho cây trồng, giúp kích thích quá trình đâm chồi và phát triển thân lá xanh tốt.",
+          "ans": true,
+          "exp": "Nitrogen (đạm) thúc đẩy phát triển thân, cành, lá."
+        },
+        {
+          "label": "c",
+          "text": "Phân lân cung cấp nguyên tố phosphorus, chủ yếu giúp cây tăng cường khả năng chống chịu với sâu bệnh và thời tiết rét đậm.",
+          "ans": true,
+          "exp": "Phosphorus (lân) giúp phát triển bộ rễ, kích thích ra hoa kết quả và tăng chống chịu rét/sâu bệnh."
+        },
+        {
+          "label": "d",
+          "text": "Phân bón NPK chứa đồng thời cả ba nguyên tố dinh dưỡng đa lượng là nitrogen, phosphorus và potassium.",
+          "ans": true,
+          "exp": "NPK gồm N (nitrogen), P (phosphorus), K (potassium)."
+        }
+      ]
+    },
+    {
+      "id": "tf_5",
+      "stage": 4,
+      "title": "Câu 5 · Sử dụng phân bón & Môi trường",
+      "stem": "Trong canh tác nông nghiệp, người nông dân thường sử dụng các loại phân bón hóa học như phân đạm, phân lân, phân kali để tăng năng suất cây trồng. Các nhận định sau đây đúng hay sai?",
+      "items": [
+        {
+          "label": "a",
+          "text": "Mọi lượng phân bón hóa học được bón vào đất đều được cây trồng hấp thụ hết, không có phần nào bị rửa trôi hay thất thoát ra môi trường.",
+          "ans": false,
+          "exp": "Một phần phân bón không được hấp thụ sẽ bị rửa trôi, bay hơi hoặc thấm xuống mạch nước ngầm."
+        },
+        {
+          "label": "b",
+          "text": "Phân bón hóa học chứa các hợp chất phức tạp, cần thời gian dài để vi sinh vật phân giải thành dạng ion mà cây có thể hấp thụ được.",
+          "ans": false,
+          "exp": "Đó là đặc điểm của phân bón hữu cơ; phân bón hoá học thường dễ tan, cây hấp thụ nhanh."
+        },
+        {
+          "label": "c",
+          "text": "Với cả ba loại phân bón chính (đạm, lân, kali), nếu sử dụng quá mức đều có khả năng gây ô nhiễm nguồn nước thông qua hiện tượng rửa trôi và xói mòn.",
+          "ans": true,
+          "exp": "Lạm dụng phân bón gây rửa trôi làm ô nhiễm nguồn nước và hiện tượng phú dưỡng."
+        },
+        {
+          "label": "d",
+          "text": "Phân kali (KCl, K₂SO₄) có tính kiềm mạnh, giúp cải tạo đất chua hiệu quả và thúc đẩy sự phát triển của vi sinh vật có lợi trong đất.",
+          "ans": false,
+          "exp": "KCl và K₂SO₄ là muối trung tính, không có tính kiềm mạnh để cải tạo đất chua."
+        }
+      ]
+    },
+    {
+      "id": "tf_6",
+      "stage": 4,
+      "title": "Câu 6 · Tàu lặn thám hiểm đại dương",
+      "stem": "Một chiếc tàu lặn thám hiểm đại dương đang lặn từ mặt nước biển xuống độ sâu lớn hơn để quan sát đáy biển. Trong quá trình lặn, các thiết bị trên tàu ghi nhận áp suất của nước biển tác dụng lên thân tàu tăng lên rõ rệt. Các nhận định sau đây đúng hay sai?",
+      "items": [
+        {
+          "label": "a",
+          "text": "Khi tàu lặn xuống độ sâu lớn hơn, áp suất nước biển tác dụng lên vỏ tàu tăng lên vì áp suất chất lỏng tăng theo độ sâu.",
+          "ans": true,
+          "exp": "p = d·h, độ sâu h tăng thì áp suất p tăng."
+        },
+        {
+          "label": "b",
+          "text": "Tại một vị trí lặn nhất định, nước biển không chỉ ép lên phần nóc tàu mà còn tác dụng áp suất sang hai bên thành tàu và từ dưới lên.",
+          "ans": true,
+          "exp": "Chất lỏng truyền áp suất theo mọi phương."
+        },
+        {
+          "label": "c",
+          "text": "Nếu tàu lặn di chuyển từ vùng biển có khối lượng riêng lớn hơn sang vùng có khối lượng riêng nhỏ hơn ở cùng độ sâu thì áp suất chất lỏng tác dụng lên tàu sẽ tăng lên.",
+          "ans": false,
+          "exp": "Khối lượng riêng nhỏ hơn thì trọng lượng riêng d nhỏ hơn, nên áp suất p = d·h phải giảm."
+        },
+        {
+          "label": "d",
+          "text": "Phần vỏ tàu và các cửa kính quan sát phải được chế tạo dày và chịu lực tốt để không bị biến dạng hay vỡ dưới áp suất lớn ở độ sâu lớn.",
+          "ans": true,
+          "exp": "Áp suất dưới đáy biển rất lớn nên vỏ tàu và kính phải dày, chịu lực cao."
+        }
+      ]
+    },
+    {
+      "id": "tf_7",
+      "stage": 4,
+      "title": "Câu 7 · Thí nghiệm úp giấy lên cốc nước",
+      "stem": "Một người úp một tờ giấy lên miệng cốc đầy nước rồi lật ngược cốc lại, nhưng nước không chảy ra ngoài. Theo lý thuyết, các phát biểu sau đây đúng hay sai?",
+      "items": [
+        {
+          "label": "a",
+          "text": "Nếu thí nghiệm này được thực hiện trong môi trường chân không, nước sẽ chảy ra khỏi cốc ngay lập tức.",
+          "ans": true,
+          "exp": "Trong chân không không có áp suất khí quyển đỡ tờ giấy nên trọng lượng nước kéo giấy rơi xuống."
+        },
+        {
+          "label": "b",
+          "text": "Khi cốc bị lật ngược, áp suất khí quyển tác dụng lên tờ giấy nhỏ hơn áp suất nước trong cốc.",
+          "ans": false,
+          "exp": "Áp suất khí quyển lớn hơn áp suất cột nước trong cốc nên giữ được nước không chảy ra."
+        },
+        {
+          "label": "c",
+          "text": "Nguyên lý hoạt động của máy hút chân không dựa trên việc loại bỏ một phần không khí để tạo chênh lệch áp suất.",
+          "ans": true,
+          "exp": "Máy hút chân không tạo vùng áp suất thấp để áp suất khí quyển đẩy khí/vật vào."
+        },
+        {
+          "label": "d",
+          "text": "Áp suất khí quyển luôn tác động theo phương ngang.",
+          "ans": false,
+          "exp": "Áp suất khí quyển tác động theo mọi phương."
+        }
+      ]
+    },
+    {
+      "id": "tf_8",
+      "stage": 4,
+      "title": "Câu 8 · Áp suất lên người thợ lặn",
+      "stem": "Một người lặn xuống biển với độ sâu 10 m cảm thấy tai bị đau do áp suất nước tác động lên màng nhĩ. Người đó tiếp tục lặn xuống độ sâu 30 m và nhận thấy cảm giác đau tăng lên đáng kể. Theo lý thuyết, các phát biểu sau đây đúng hay sai?",
+      "items": [
+        {
+          "label": "a",
+          "text": "Càng lặn sâu, áp suất nước tác động lên người thợ lặn càng giảm.",
+          "ans": false,
+          "exp": "Càng lặn sâu áp suất nước càng tăng."
+        },
+        {
+          "label": "b",
+          "text": "Áp suất chất lỏng chỉ tác dụng theo một hướng lên vật đặt trong lòng nó.",
+          "ans": false,
+          "exp": "Áp suất chất lỏng tác dụng theo mọi phương."
+        },
+        {
+          "label": "c",
+          "text": "Nếu muốn giảm áp suất tác động lên tai, người thợ lặn có thể sử dụng thiết bị đặc biệt để cân bằng áp suất bên trong tai.",
+          "ans": true,
+          "exp": "Cân bằng áp suất hai bên màng nhĩ giúp giảm đau tai khi lặn."
+        },
+        {
+          "label": "d",
+          "text": "Nếu đặt một quả bóng khí ở độ sâu 30 m, thể tích của nó sẽ tăng so với khi đặt ở độ sâu 10 m.",
+          "ans": false,
+          "exp": "Ở độ sâu 30 m áp suất lớn hơn nên quả bóng khí bị nén lại, thể tích giảm đi."
+        }
+      ]
+    }
+  ],
+  "essays": [
+    {
+      "id": "essay_9",
+      "stage": 5,
+      "title": "Câu 9 · Nhận diện & gọi tên oxide",
+      "prompt": "Cho dãy các chất sau đây: CaO, NaOH, FeO, HCl, MgO, KCl, SO₂, H₂SO₄.\na) Viết công thức hoá học của các chất thuộc loại oxide có trong dãy trên.\nb) Gọi tên các oxide vừa tìm được theo danh pháp hoá học.",
+      "hints": [
+        "Oxide chỉ được tạo thành từ đúng mấy nguyên tố, và bắt buộc phải có nguyên tố nào?",
+        "Với kim loại có nhiều hoá trị như Fe trong FeO, cần ghi thêm gì vào tên gọi theo danh pháp quốc tế?"
+      ],
+      "answer": "a) Các oxide trong dãy là: CaO, FeO, MgO, SO₂.\n(Loại bỏ: NaOH là base; HCl, H₂SO₄ là acid; KCl là muối.)\nb) Tên gọi:\n• CaO: calcium oxide\n• FeO: iron(II) oxide\n• MgO: magnesium oxide\n• SO₂: sulfur dioxide",
+      "rubric": [
+        {
+          "label": "Nhận diện đúng các oxide (CaO, FeO, MgO, SO2)",
+          "pts": 0.4,
+          "groups": [
+            [
+              "cao"
+            ],
+            [
+              "feo"
+            ],
+            [
+              "mgo"
+            ],
+            [
+              "so2"
+            ]
+          ]
+        },
+        {
+          "label": "Gọi đúng tên calcium oxide & magnesium oxide",
+          "pts": 0.3,
+          "groups": [
+            [
+              "calcium oxide",
+              "canxi oxit"
+            ],
+            [
+              "magnesium oxide",
+              "magie oxit"
+            ]
+          ]
+        },
+        {
+          "label": "Gọi đúng tên iron(II) oxide & sulfur dioxide",
+          "pts": 0.3,
+          "groups": [
+            [
+              "iron(ii) oxide",
+              "iron (ii) oxide",
+              "sat(ii) oxit",
+              "sắt(ii) oxit"
+            ],
+            [
+              "sulfur dioxide",
+              "lưu huỳnh đioxit",
+              "luu huynh dioxit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essay_10",
+      "stage": 5,
+      "title": "Câu 10 · Phân loại oxide",
+      "prompt": "Phân loại các oxide sau thành: oxide acid, oxide base, oxide lưỡng tính, oxide trung tính.\na) SO₂, Al₂O₃, CaO, CO\nb) NO, ZnO, BaO, P₂O₅\nc) SO₃, CuO, N₂O, ZnO",
+      "hints": [
+        "Oxide phi kim đa phần là oxide acid, trừ những oxide trung tính không tạo muối như CO, NO, N₂O.",
+        "Hai oxide lưỡng tính hay gặp nhất ở KHTN 8 là Al₂O₃ và ZnO."
+      ],
+      "answer": "• Oxide acid: SO₂, P₂O₅, SO₃\n• Oxide base: CaO, BaO, CuO\n• Oxide lưỡng tính: Al₂O₃, ZnO\n• Oxide trung tính: CO, NO, N₂O",
+      "rubric": [
+        {
+          "label": "Oxide acid: SO2, P2O5, SO3",
+          "pts": 0.25,
+          "groups": [
+            [
+              "so2"
+            ],
+            [
+              "p2o5"
+            ],
+            [
+              "so3"
+            ]
+          ]
+        },
+        {
+          "label": "Oxide base: CaO, BaO, CuO",
+          "pts": 0.25,
+          "groups": [
+            [
+              "cao"
+            ],
+            [
+              "bao"
+            ],
+            [
+              "cuo"
+            ]
+          ]
+        },
+        {
+          "label": "Oxide lưỡng tính: Al2O3, ZnO",
+          "pts": 0.25,
+          "groups": [
+            [
+              "al2o3"
+            ],
+            [
+              "zno"
+            ]
+          ]
+        },
+        {
+          "label": "Oxide trung tính: CO, NO, N2O",
+          "pts": 0.25,
+          "groups": [
+            [
+              "co"
+            ],
+            [
+              "no"
+            ],
+            [
+              "n2o"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essay_11",
+      "stage": 5,
+      "title": "Câu 11 · Hoàn thành 8 phương trình hoá học",
+      "prompt": "Hoàn thành các phương trình hóa học sau:\na) S + O₂ (t°) → ...\nb) P + O₂ (t°) → ...\nc) Na + O₂ (t°) → ...\nd) Al + O₂ (t°) → ...\ne) CO₂ + NaOH → ...\nf) SO₃ + Mg(OH)₂ → ...\ng) CuO + HCl → ...\nh) K₂O + HNO₃ → ...",
+      "hints": [
+        "Bốn phản ứng đầu là phi kim/kim loại cộng oxygen tạo oxide — chú ý cân bằng số nguyên tử oxygen hai vế.",
+        "Bốn phản ứng sau là oxide acid + base hoặc oxide base + acid → luôn tạo thành sản phẩm là muối và nước."
+      ],
+      "answer": "a) S + O₂ (t°) → SO₂\nb) 4P + 5O₂ (t°) → 2P₂O₅\nc) 4Na + O₂ (t°) → 2Na₂O\nd) 4Al + 3O₂ (t°) → 2Al₂O₃\ne) CO₂ + 2NaOH → Na₂CO₃ + H₂O\nf) SO₃ + Mg(OH)₂ → MgSO₄ + H₂O\ng) CuO + 2HCl → CuCl₂ + H₂O\nh) K₂O + 2HNO₃ → 2KNO₃ + H₂O",
+      "rubric": [
+        {
+          "label": "Tạo SO2 & P2O5 (a, b)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "so2"
+            ],
+            [
+              "p2o5"
+            ]
+          ]
+        },
+        {
+          "label": "Tạo Na2O & Al2O3 (c, d)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "na2o"
+            ],
+            [
+              "al2o3"
+            ]
+          ]
+        },
+        {
+          "label": "Tạo Na2CO3 & MgSO4 (e, f)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "na2co3"
+            ],
+            [
+              "mgso4"
+            ]
+          ]
+        },
+        {
+          "label": "Tạo CuCl2 & KNO3 (g, h)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "cucl2"
+            ],
+            [
+              "kno3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essay_12",
+      "stage": 5,
+      "title": "Câu 12 · Gọi tên & điều chế 6 muối",
+      "prompt": "Cho các muối: NaCl, CaCO₃, CuSO₄, KNO₃, FeCl₂, BaSO₄\na) Gọi tên các muối trên.\nb) Viết phương trình hoá học của phản ứng tạo thành mỗi muối trên.",
+      "hints": [
+        "Nhớ kiểm tra hoá trị của kim loại khi gọi tên muối sắt (FeCl₂).",
+        "Mỗi muối có thể chọn một phản ứng đơn giản: kim loại + acid, base + acid, oxide + acid/base hoặc hai dung dịch muối phản ứng tạo kết tủa."
+      ],
+      "answer": "a) Tên gọi:\n• NaCl: sodium chloride\n• CaCO₃: calcium carbonate\n• CuSO₄: copper(II) sulfate\n• KNO₃: potassium nitrate\n• FeCl₂: iron(II) chloride\n• BaSO₄: barium sulfate\n\nb) PTHH minh hoạ:\n• NaOH + HCl → NaCl + H₂O\n• Ca(OH)₂ + CO₂ → CaCO₃↓ + H₂O\n• CuO + H₂SO₄ → CuSO₄ + H₂O\n• KOH + HNO₃ → KNO₃ + H₂O\n• Fe + 2HCl → FeCl₂ + H₂↑\n• BaCl₂ + Na₂SO₄ → BaSO₄↓ + 2NaCl",
+      "rubric": [
+        {
+          "label": "Gọi tên các muối (sodium chloride, calcium carbonate, copper(II) sulfate...)",
+          "pts": 0.4,
+          "groups": [
+            [
+              "sodium chloride",
+              "natri clorua"
+            ],
+            [
+              "calcium carbonate",
+              "canxi cacbonat"
+            ],
+            [
+              "copper(ii) sulfate",
+              "copper (ii) sulfate",
+              "dong(ii) sunfat"
+            ]
+          ]
+        },
+        {
+          "label": "Gọi tên KNO3, FeCl2, BaSO4",
+          "pts": 0.3,
+          "groups": [
+            [
+              "potassium nitrate",
+              "kali nitrat"
+            ],
+            [
+              "iron(ii) chloride",
+              "iron (ii) chloride"
+            ],
+            [
+              "barium sulfate",
+              "bari sunfat"
+            ]
+          ]
+        },
+        {
+          "label": "Có viết các PTHH tạo muối (chứa sản phẩm muối và nước/khí/kết tủa)",
+          "pts": 0.3,
+          "groups": [
+            [
+              "nacl",
+              "caco3",
+              "cuso4"
+            ],
+            [
+              "kno3",
+              "fecl2",
+              "baso4"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essay_13",
+      "stage": 5,
+      "title": "Câu 13 · Khối lượng riêng của nhôm",
+      "prompt": "Một khối nhôm hình hộp chữ nhật có thể tích là 0,02 m³ và khối lượng là 54 kg. Tính khối lượng riêng của nhôm.",
+      "hints": [
+        "Công thức liên hệ giữa khối lượng riêng D, khối lượng m và thể tích V là gì?",
+        "Kiểm tra xem đơn vị của m (kg) và V (m³) đã đồng nhất với hệ SI chưa."
+      ],
+      "answer": "Tóm tắt: V = 0,02 m³; m = 54 kg.\nKhối lượng riêng của nhôm:\nD = m / V = 54 / 0,02 = 2 700 kg/m³.\nĐáp số: 2 700 kg/m³.",
+      "rubric": [
+        {
+          "label": "Nêu đúng công thức D = m / V",
+          "pts": 0.3,
+          "groups": [
+            [
+              "d=m/v",
+              "d = m / v",
+              "d=m:v",
+              "m/v"
+            ]
+          ]
+        },
+        {
+          "label": "Tính đúng giá trị 2700",
+          "pts": 0.5,
+          "groups": [
+            [
+              "2700"
+            ]
+          ]
+        },
+        {
+          "label": "Ghi đúng đơn vị kg/m3",
+          "pts": 0.2,
+          "groups": [
+            [
+              "kg/m3",
+              "kg/m^3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essay_14",
+      "stage": 5,
+      "title": "Câu 14 · Khối lượng riêng của dầu ăn",
+      "prompt": "Một chai dầu ăn có thể tích 750 cm³ và khối lượng dầu chứa trong chai là 600 g. Tính khối lượng riêng của dầu ăn theo đơn vị kg/m³.",
+      "hints": [
+        "Trước khi chia, cần đổi 750 cm³ sang m³ (nhân/chia 10⁶?) và 600 g sang kg.",
+        "Sau khi đổi xong, áp dụng công thức tính khối lượng riêng D = m / V."
+      ],
+      "answer": "Đổi đơn vị:\nV = 750 cm³ = 0,00075 m³ (750 × 10⁻⁶ m³)\nm = 600 g = 0,6 kg\nKhối lượng riêng của dầu ăn:\nD = m / V = 0,6 / 0,00075 = 800 kg/m³.\nĐáp số: 800 kg/m³.",
+      "rubric": [
+        {
+          "label": "Đổi đúng đơn vị (0,00075 m3 hoặc 0,6 kg)",
+          "pts": 0.3,
+          "groups": [
+            [
+              "0.00075",
+              "7.5e-4",
+              "0.6"
+            ]
+          ]
+        },
+        {
+          "label": "Tính đúng giá trị 800",
+          "pts": 0.5,
+          "groups": [
+            [
+              "800"
+            ]
+          ]
+        },
+        {
+          "label": "Ghi đúng đơn vị kg/m3",
+          "pts": 0.2,
+          "groups": [
+            [
+              "kg/m3",
+              "kg/m^3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essay_15",
+      "stage": 5,
+      "title": "Câu 15 · Trọng lượng riêng đá hoa cương",
+      "prompt": "Một khối đá hoa cương có thể tích 0,5 m³ và khối lượng 1300 kg. Tính trọng lượng riêng của loại đá này.",
+      "hints": [
+        "Trọng lượng riêng d khác khối lượng riêng D ở điểm nào? (d = P / V hay d = 10 × D)",
+        "Cẩn thận ghi đúng đơn vị của trọng lượng riêng (N/m³)."
+      ],
+      "answer": "Trọng lượng của khối đá hoa cương:\nP = 10 × m = 10 × 1 300 = 13 000 N\nTrọng lượng riêng của đá hoa cương:\nd = P / V = 13 000 / 0,5 = 26 000 N/m³.\n(Hoặc D = 1 300 / 0,5 = 2 600 kg/m³ ⇒ d = 10D = 26 000 N/m³.)\nĐáp số: 26 000 N/m³.",
+      "rubric": [
+        {
+          "label": "Tính đúng trọng lượng P = 13000 N (hoặc D = 2600 kg/m3)",
+          "pts": 0.3,
+          "groups": [
+            [
+              "13000",
+              "2600"
+            ]
+          ]
+        },
+        {
+          "label": "Tính đúng trọng lượng riêng 26000",
+          "pts": 0.5,
+          "groups": [
+            [
+              "26000"
+            ]
+          ]
+        },
+        {
+          "label": "Ghi đúng đơn vị N/m3",
+          "pts": 0.2,
+          "groups": [
+            [
+              "n/m3",
+              "n/m^3"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "essay_16",
+      "stage": 5,
+      "title": "Câu 16 · Ứng dụng áp suất trong thực tế",
+      "prompt": "Hãy giải thích các hiện tượng thực tế sau dựa vào mối quan hệ giữa áp suất, áp lực và diện tích mặt bị ép, đồng thời nêu công dụng của việc tăng hoặc giảm áp suất trong từng trường hợp:\na) Phần lưỡi dao thường được mài sắc, mỏng.\nb) Xe tăng thường dùng bản xích to, rộng để di chuyển.\nc) Khi ô tô bị lún hoặc mắc bùn thường đặt tấm ván gỗ dưới bánh xe.\nd) Mũi đinh thường được làm nhọn.",
+      "hints": [
+        "Luôn bắt đầu từ công thức p = F / S: giữ nguyên áp lực F thì diện tích S tăng hay giảm sẽ làm p thay đổi ra sao?",
+        "Phân rõ hai nhóm: cần cắt/đâm xuyên (tăng áp suất) và cần tránh lún vào nền đất mềm (giảm áp suất)."
+      ],
+      "answer": "Dựa vào công thức p = F / S (khi giữ nguyên áp lực F):\n• a) Lưỡi dao mài sắc, mỏng: giảm diện tích mặt bị ép (S) → tăng áp suất (p) → dễ cắt, thái vật.\n• b) Xe tăng dùng bản xích to, rộng: tăng diện tích mặt bị ép (S) → giảm áp suất (p) → xe không bị lún vào bùn, đất mềm.\n• c) Đặt tấm ván gỗ dưới bánh ô tô: tăng diện tích tiếp xúc (S) → giảm áp suất (p) → bánh xe bớt lún, dễ thoát khỏi vũng bùn.\n• d) Mũi đinh làm nhọn: giảm diện tích mặt bị ép (S) → tăng áp suất (p) → dễ đóng xuyên qua gỗ hoặc tường.",
+      "rubric": [
+        {
+          "label": "a) Lưỡi dao sắc mỏng → giảm diện tích S, tăng áp suất p",
+          "pts": 0.25,
+          "groups": [
+            [
+              "dao"
+            ],
+            [
+              "giam dien tich",
+              "giảm diện tích",
+              "s nho",
+              "s nhỏ",
+              "tang ap suat",
+              "tăng áp suất"
+            ]
+          ]
+        },
+        {
+          "label": "b) Xích xe tăng to rộng → tăng diện tích S, giảm áp suất p (chống lún)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "xich",
+              "xích",
+              "xe tang",
+              "xe tăng"
+            ],
+            [
+              "tang dien tich",
+              "tăng diện tích",
+              "giam ap suat",
+              "giảm áp suất",
+              "lun",
+              "lún"
+            ]
+          ]
+        },
+        {
+          "label": "c) Tấm ván gỗ → tăng diện tích S, giảm áp suất p (tránh lún bùn)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "van",
+              "ván",
+              "banh xe",
+              "bánh xe"
+            ],
+            [
+              "tang dien tich",
+              "tăng diện tích",
+              "giam ap suat",
+              "giảm áp suất",
+              "bun",
+              "bùn",
+              "lun",
+              "lún"
+            ]
+          ]
+        },
+        {
+          "label": "d) Mũi đinh nhọn → giảm diện tích S, tăng áp suất p (dễ đóng xuyên)",
+          "pts": 0.25,
+          "groups": [
+            [
+              "dinh",
+              "đinh"
+            ],
+            [
+              "giam dien tich",
+              "giảm diện tích",
+              "tang ap suat",
+              "tăng áp suất",
+              "xuyen",
+              "xuyên",
+              "dong",
+              "đóng"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+};
+
+const STAGES = [
+  { id: 1, type: "mcq", tag: "Chặng 1 · Bài 2–7", title: "Phản ứng, Mol & Dung dịch", desc: "20 câu TN: toả/thu nhiệt, mol, tỉ khối, C%, CM, bảo toàn khối lượng, tính theo PTHH." },
+  { id: 2, type: "mcq", tag: "Chặng 2 · Bài 8–12", title: "Oxide & Muối", desc: "18 câu TN: nhận diện, phân loại, gọi tên, tính tan và phản ứng đặc trưng của muối." },
+  { id: 3, type: "mcq", tag: "Chặng 3 · Bài 13–16", title: "Áp suất & Khí quyển", desc: "12 câu TN: áp lực, áp suất chất rắn/lỏng/khí quyển, thí nghiệm Torricelli." },
+  { id: 4, type: "tf",  tag: "Chặng 4 · Phần II", title: "Đúng / Sai thực tiễn", desc: "8 bài tình huống (32 nhận định) về tốc độ phản ứng, pH, phân bón, tàu lặn và khí quyển." },
+  { id: 5, type: "essay", tag: "Chặng 5 · Phần III", title: "Tự luận Lò phản ứng", desc: "8 câu (Câu 9–16): gọi tên/phân loại oxide, cân bằng PTHH, khối lượng riêng & áp suất." },
+  { id: 6, type: "full", tag: "Toàn đề cương", title: "Đấu trường Full 58 câu", desc: "Tổng hợp ngẫu nhiên 50 câu TN + 8 câu Đúng/Sai, trộn cả thứ tự lẫn đáp án." }
+];
+
+const BOSSES = [
+  { id: "b1", name: "Pyro Slime", emoji: "🔥", quote: "“Nhiệt lượng hay số mol — ngươi tính kịp không?”", filter: () => DATA.mcqs.filter(x => x.stage === 1), hp: 100, hearts: 4 },
+  { id: "b2", name: "Oxide Titan", emoji: "🪨", quote: "“Đoán sai oxide base hay acid là ta nghiền nát đấy!”", filter: () => DATA.mcqs.filter(x => x.stage === 2), hp: 100, hearts: 4 },
+  { id: "b3", name: "Hydro Kraken", emoji: "🌊", quote: "“Càng lặn sâu, áp suất ta tạo ra càng khổng lồ!”", filter: () => DATA.mcqs.filter(x => x.stage === 3), hp: 90, hearts: 4 },
+  { id: "b4", name: "Bio Chemist", emoji: "🧪", quote: "“32 nhận định thực tế đang chờ ngươi phân định Đúng/Sai!”", filter: () => DATA.tfs, mode: "tf", hp: 100, hearts: 5 },
+  { id: "b5", name: "Aero Specter", emoji: "💨", quote: "“760 mmHg không phải trò đùa đâu!”", filter: () => [...DATA.mcqs.filter(x => x.stage === 2 || x.stage === 3)], hp: 110, hearts: 4 },
+  { id: "b6", name: "Quantum Overlord", emoji: "⚛️", quote: "“Trùm cuối của cả HK1 — vượt qua ta để mở danh hiệu thủ khoa!”", filter: () => [...DATA.mcqs, ...DATA.tfs], mixed: true, hp: 160, hearts: 5 }
+];
+
+const STORAGE_KEY = "quantum_lab_8_profiles_v1";
+let currentUser = null;
+let soundOn = true;
+let audioCtx = null;
+let timerHandle = null;
+let timerSec = 0;
+
+// Session state
+let session = null;
+let lastReplayFn = null;
+
+function safeLoadProfiles() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function safeSaveProfiles(obj) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(obj)); } catch {}
+}
+function getProfileKey(name, cls) {
+  return `${name.trim().toLowerCase()}__${cls.trim().toLowerCase()}`;
+}
+function ensureProfile(name, cls) {
+  const all = safeLoadProfiles();
+  const key = getProfileKey(name, cls);
+  if (!all[key]) {
+    all[key] = { name: name.trim(), cls: cls.trim(), xp: 0, mcqOk: {}, tfOk: {}, essayOk: {}, bossWin: {} };
+    safeSaveProfiles(all);
+  }
+  return { key, data: all[key] };
+}
+function saveCurrentProfile() {
+  if (!currentUser) return;
+  const all = safeLoadProfiles();
+  all[currentUser.key] = currentUser.data;
+  safeSaveProfiles(all);
+}
+
+function playTone(freq, dur = 0.12, type = "sine", vol = 0.08) {
+  if (!soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + dur);
+  } catch {}
+}
+function sfxOk() { playTone(580, 0.08, "triangle"); setTimeout(() => playTone(820, 0.14, "triangle"), 70); }
+function sfxBad() { playTone(210, 0.18, "sawtooth", 0.06); }
+function sfxWin() { [523,659,784,1046].forEach((f,i)=>setTimeout(()=>playTone(f,0.16,"triangle"), i*90)); }
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function prepareMcq(q) {
+  const indexed = q.opts.map((text, idx) => ({ text, isAns: idx === q.ans }));
+  const mixed = shuffle(indexed);
+  return { kind: "mcq", id: q.id, stage: q.stage, topic: q.topic, q: q.q, exp: q.exp, opts: mixed };
+}
+function prepareTf(t) {
+  const mixedItems = shuffle(t.items.map(it => ({ ...it })));
+  return { kind: "tf", id: t.id, stage: t.stage, title: t.title, stem: t.stem, items: mixedItems };
+}
+
+function stopTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+  document.getElementById("stickyTimer").classList.add("hidden");
+}
+function startTimer(seconds, onExpire) {
+  stopTimer();
+  timerSec = seconds;
+  const el = document.getElementById("stickyTimer");
+  el.classList.remove("hidden");
+  const draw = () => {
+    const m = Math.floor(timerSec / 60), s = timerSec % 60;
+    el.textContent = `⏱ ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  };
+  draw();
+  timerHandle = setInterval(() => {
+    timerSec--;
+    if (timerSec <= 0) {
+      stopTimer();
+      draw();
+      if (onExpire) onExpire();
+    } else draw();
+  }, 1000);
+}
+
+function showView(id) {
+  ["viewLogin","viewLobby","viewQuiz","viewEssay","viewMock","viewResult"].forEach(v => {
+    document.getElementById(v).classList.toggle("hidden", v !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateHud() {
+  if (!currentUser) {
+    document.getElementById("hudStudent").textContent = "Chưa đăng nhập";
+    document.getElementById("hudXP").textContent = "0";
+    document.getElementById("hudCombo").textContent = "0";
+    return;
+  }
+  document.getElementById("hudStudent").textContent = `${currentUser.data.name} · ${currentUser.data.cls}`;
+  document.getElementById("hudXP").textContent = currentUser.data.xp;
+  document.getElementById("hudCombo").textContent = session ? session.combo : 0;
+}
+
+function renderLobby() {
+  stopTimer();
+  session = null;
+  updateHud();
+  document.getElementById("greetName").textContent = `${currentUser.data.name} (${currentUser.data.cls})`;
+  const mcqCnt = Object.keys(currentUser.data.mcqOk).length;
+  const tfCnt = Object.keys(currentUser.data.tfOk).length;
+  const esCnt = Object.keys(currentUser.data.essayOk).length;
+  const bsCnt = Object.keys(currentUser.data.bossWin).length;
+  document.getElementById("stMcq").textContent = `${mcqCnt}/${DATA.mcqs.length}`;
+  document.getElementById("stTf").textContent = `${tfCnt}/${DATA.tfs.length}`;
+  document.getElementById("stEssay").textContent = `${esCnt}/${DATA.essays.length}`;
+  document.getElementById("stBoss").textContent = `${bsCnt}/${BOSSES.length}`;
+
+  const sg = document.getElementById("stageGrid");
+  sg.innerHTML = "";
+  STAGES.forEach(st => {
+    let pct = 0;
+    if (st.type === "mcq") {
+      const all = DATA.mcqs.filter(q => q.stage === st.id);
+      const done = all.filter(q => currentUser.data.mcqOk[q.id]).length;
+      pct = Math.round(done / all.length * 100);
+    } else if (st.type === "tf") {
+      pct = Math.round(tfCnt / DATA.tfs.length * 100);
+    } else if (st.type === "essay") {
+      pct = Math.round(esCnt / DATA.essays.length * 100);
+    } else if (st.type === "full") {
+      pct = Math.round((mcqCnt + tfCnt) / (DATA.mcqs.length + DATA.tfs.length) * 100);
+    }
+    const card = document.createElement("div");
+    card.className = "stage-card";
+    card.innerHTML = `
+      <span class="stage-tag">${st.tag}</span>
+      <h4 class="stage-title">${st.title}</h4>
+      <p class="stage-desc">${st.desc}</p>
+      <div class="progress"><span style="width:${pct}%"></span></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--muted);">
+        <span>Hoàn thành ${pct}%</span>
+        <span>${st.type === "essay" ? "Gợi ý mở" : "Trộn đề"}</span>
+      </div>
+      <button class="btn btn-primary btn-sm" style="margin-top:4px;">Bắt đầu chặng</button>
+    `;
+    card.querySelector("button").addEventListener("click", () => launchStage(st));
+    sg.appendChild(card);
+  });
+
+  const bg = document.getElementById("bossGrid");
+  bg.innerHTML = "";
+  BOSSES.forEach(b => {
+    const won = !!currentUser.data.bossWin[b.id];
+    const card = document.createElement("div");
+    card.className = "stage-card";
+    card.style.borderColor = won ? "rgba(16,185,129,0.5)" : "rgba(244,63,94,0.38)";
+    card.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:32px;">${b.emoji}</span>
+        <span class="badge ${won ? "emerald" : "rose"}">${won ? "ĐÃ HẠ GỤC" : `HP ${b.hp}`}</span>
+      </div>
+      <h4 class="stage-title">${b.name}</h4>
+      <p class="stage-desc">${b.quote}</p>
+      <button class="btn ${won ? "btn-sm" : "btn-amber btn-sm"}">${won ? "Thách đấu lại" : "⚔️ Tấn công Boss"}</button>
+    `;
+    card.querySelector("button").addEventListener("click", () => launchBoss(b));
+    bg.appendChild(card);
+  });
+
+  showView("viewLobby");
+}
+
+function launchStage(st) {
+  if (st.type === "essay") { renderEssays(); return; }
+  let items = [];
+  if (st.type === "mcq") items = shuffle(DATA.mcqs.filter(q => q.stage === st.id)).map(prepareMcq);
+  else if (st.type === "tf") items = shuffle(DATA.tfs).map(prepareTf);
+  else if (st.type === "full") {
+    items = shuffle([...DATA.mcqs.map(prepareMcq), ...DATA.tfs.map(prepareTf)]);
+  }
+  lastReplayFn = () => launchStage(st);
+  startQuizSession(st.title, items, null);
+}
+
+function launchBoss(boss) {
+  const raw = boss.filter();
+  let items = [];
+  if (boss.mode === "tf") items = shuffle(raw).map(prepareTf);
+  else if (boss.mixed) items = shuffle(raw.map(x => x.items ? prepareTf(x) : prepareMcq(x))).slice(0, 18);
+  else items = shuffle(raw).map(prepareMcq).slice(0, 12);
+  lastReplayFn = () => launchBoss(boss);
+  startQuizSession(`BOSS: ${boss.name}`, items, boss);
+}
+
+function startQuizSession(title, items, boss) {
+  stopTimer();
+  session = {
+    title, items, idx: 0, correct: 0, wrongItems: [], combo: 0, maxCombo: 0, xpGained: 0,
+    boss: boss ? { ...boss, curHp: boss.hp, maxHp: boss.hp, hearts: boss.hearts, maxHearts: boss.hearts } : null,
+    tfChoices: {}
+  };
+  document.getElementById("quizModeBadge").textContent = title;
+  document.getElementById("bossArena").classList.toggle("hidden", !boss);
+  if (boss) updateBossHud();
+  updateHud();
+  showView("viewQuiz");
+  renderQuestion();
+}
+
+function updateBossHud() {
+  const b = session.boss;
+  if (!b) return;
+  document.getElementById("bossEmoji").textContent = b.emoji;
+  document.getElementById("bossName").textContent = b.name;
+  document.getElementById("bossQuote").textContent = b.quote;
+  const pct = Math.max(0, Math.round(b.curHp / b.maxHp * 100));
+  document.getElementById("bossHpBar").style.width = pct + "%";
+  document.getElementById("bossHpText").textContent = `HP: ${Math.max(0, b.curHp)}/${b.maxHp}`;
+  document.getElementById("playerHearts").textContent = "❤️".repeat(Math.max(0, b.hearts)) + "🖤".repeat(Math.max(0, b.maxHearts - b.hearts));
+  const mult = Math.min(3, 1 + Math.floor(session.combo / 3) * 0.5);
+  document.getElementById("bossCritText").textContent = `Sát thương ×${mult}`;
+}
+
+function renderQuestion() {
+  const item = session.items[session.idx];
+  const total = session.items.length;
+  document.getElementById("qCounter").textContent = `Câu ${session.idx + 1} / ${total}`;
+  document.getElementById("qProgBar").style.width = Math.round((session.idx) / total * 100) + "%";
+  document.getElementById("qFeedback").innerHTML = "";
+  const btnNext = document.getElementById("btnNextQ");
+  const btnCheckTf = document.getElementById("btnCheckTf");
+  btnNext.disabled = true;
+  btnNext.textContent = session.idx + 1 >= total ? "Xem kết quả →" : "Câu tiếp theo →";
+  btnCheckTf.style.display = "none";
+
+  const body = document.getElementById("qBody");
+  body.innerHTML = "";
+
+  if (item.kind === "mcq") {
+    document.getElementById("qTopic").textContent = item.topic || "Trắc nghiệm";
+    document.getElementById("qStem").textContent = item.q;
+    const optsWrap = document.createElement("div");
+    optsWrap.className = "opts";
+    const letters = ["A","B","C","D"];
+    item.opts.forEach((op, oi) => {
+      const btn = document.createElement("button");
+      btn.className = "opt";
+      btn.innerHTML = `<span class="opt-key">${letters[oi]}</span><span>${op.text}</span>`;
+      btn.addEventListener("click", () => handleMcqAnswer(item, oi, optsWrap));
+      optsWrap.appendChild(btn);
+    });
+    body.appendChild(optsWrap);
+  } else {
+    document.getElementById("qTopic").textContent = item.title;
+    document.getElementById("qStem").textContent = item.stem;
+    session.tfChoices = {};
+    const wrap = document.createElement("div");
+    wrap.className = "grid";
+    wrap.style.gap = "10px";
+    const letters = ["a","b","c","d"];
+    item.items.forEach((st, si) => {
+      const row = document.createElement("div");
+      row.className = "tf-item";
+      row.dataset.si = si;
+      row.innerHTML = `
+        <div class="tf-text"><strong>${letters[si]})</strong> ${st.text}</div>
+        <div class="tf-btns">
+          <button class="tf-btn" data-val="true">Đúng</button>
+          <button class="tf-btn" data-val="false">Sai</button>
+        </div>
+        <div class="tf-exp hidden"></div>
+      `;
+      row.querySelectorAll(".tf-btn").forEach(tb => {
+        tb.addEventListener("click", () => {
+          if (tb.disabled) return;
+          const v = tb.dataset.val === "true";
+          session.tfChoices[si] = v;
+          row.querySelectorAll(".tf-btn").forEach(x => x.classList.remove("active-t","active-f"));
+          tb.classList.add(v ? "active-t" : "active-f");
+          btnCheckTf.disabled = Object.keys(session.tfChoices).length < item.items.length;
+        });
+      });
+      wrap.appendChild(row);
+    });
+    body.appendChild(wrap);
+    btnCheckTf.style.display = "inline-flex";
+    btnCheckTf.disabled = true;
+    btnCheckTf.onclick = () => handleTfSubmit(item, wrap);
+  }
+}
+
+function handleMcqAnswer(item, chosenIdx, optsWrap) {
+  const buttons = optsWrap.querySelectorAll(".opt");
+  if ([...buttons].some(b => b.disabled)) return;
+  buttons.forEach(b => b.disabled = true);
+  const chosen = item.opts[chosenIdx];
+  const isOk = !!chosen.isAns;
+  buttons.forEach((b, i) => {
+    if (item.opts[i].isAns) b.classList.add("correct");
+    else if (i === chosenIdx && !isOk) b.classList.add("wrong");
+  });
+  registerOutcome(item, isOk, item.exp);
+}
+
+function handleTfSubmit(item, wrap) {
+  const btnCheck = document.getElementById("btnCheckTf");
+  btnCheck.disabled = true;
+  let rightCnt = 0;
+  wrap.querySelectorAll(".tf-item").forEach(row => {
+    const si = Number(row.dataset.si);
+    const st = item.items[si];
+    const picked = session.tfChoices[si];
+    const ok = picked === st.ans;
+    if (ok) rightCnt++;
+    row.querySelectorAll(".tf-btn").forEach(tb => tb.disabled = true);
+    const exp = row.querySelector(".tf-exp");
+    exp.classList.remove("hidden");
+    exp.innerHTML = `${ok ? "✅" : "❌"} Đáp án: <strong>${st.ans ? "Đúng" : "Sai"}</strong>. ${st.exp}`;
+  });
+  const allOk = rightCnt === item.items.length;
+  registerOutcome(item, allOk, `Bạn trả lời đúng ${rightCnt}/${item.items.length} nhận định.`);
+}
+
+function registerOutcome(item, isOk, expText) {
+  const fb = document.getElementById("qFeedback");
+  if (isOk) {
+    sfxOk();
+    session.correct++;
+    session.combo++;
+    session.maxCombo = Math.max(session.maxCombo, session.combo);
+    const gain = item.kind === "tf" ? 25 : 15;
+    session.xpGained += gain;
+    currentUser.data.xp += gain;
+    if (item.kind === "mcq") currentUser.data.mcqOk[item.id] = true;
+    else currentUser.data.tfOk[item.id] = true;
+    saveCurrentProfile();
+    let extra = "";
+    if (session.boss) {
+      const mult = Math.min(3, 1 + Math.floor(session.combo / 3) * 0.5);
+      const dmg = Math.round((item.kind === "tf" ? 28 : 16) * mult);
+      session.boss.curHp -= dmg;
+      extra = ` · Gây <strong>${dmg}</strong> sát thương lên ${session.boss.name}!`;
+      const av = document.getElementById("bossEmoji");
+      av.classList.remove("shake"); void av.offsetWidth; av.classList.add("shake");
+      updateBossHud();
+    }
+    fb.innerHTML = `<div class="exp-box">✅ <strong>Chính xác! (+${gain} XP)</strong>${extra}<br>${expText}</div>`;
+  } else {
+    sfxBad();
+    session.combo = 0;
+    session.wrongItems.push(item);
+    let extra = "";
+    if (session.boss) {
+      session.boss.hearts--;
+      extra = ` · ${session.boss.name} phản đòn! Mất 1 tim.`;
+      updateBossHud();
+    }
+    fb.innerHTML = `<div class="exp-box wrong">❌ <strong>Chưa chính xác.</strong>${extra}<br>${expText}</div>`;
+  }
+  updateHud();
+  document.getElementById("btnNextQ").disabled = false;
+  if (session.boss && (session.boss.curHp <= 0 || session.boss.hearts <= 0)) {
+    document.getElementById("btnNextQ").textContent = "Kết thúc trận Boss →";
+  }
+}
+
+document.getElementById("btnNextQ").addEventListener("click", () => {
+  if (!session) return;
+  const bossEnded = session.boss && (session.boss.curHp <= 0 || session.boss.hearts <= 0);
+  if (bossEnded || session.idx + 1 >= session.items.length) {
+    finishQuiz();
+  } else {
+    session.idx++;
+    renderQuestion();
+  }
+});
+
+function finishQuiz() {
+  const total = Math.max(1, session.idx + 1);
+  const pct = Math.round(session.correct / total * 100);
+  let title = "Hoàn thành phiên luyện tập!";
+  let emoji = "🎯";
+  let sub = `Học sinh ${currentUser.data.name} (${currentUser.data.cls}) đã xong ${session.title}.`;
+  if (session.boss) {
+    if (session.boss.curHp <= 0) {
+      title = `Đánh bại ${session.boss.name}!`;
+      emoji = "🏆";
+      sub = `Xuất sắc! Bạn đã hạ gục boss với ${session.boss.hearts} tim còn lại.`;
+      currentUser.data.bossWin[session.boss.id] = true;
+      currentUser.data.xp += 60;
+      session.xpGained += 60;
+      saveCurrentProfile();
+      sfxWin();
+    } else if (session.boss.hearts <= 0) {
+      title = `Thất bại trước ${session.boss.name}`;
+      emoji = "💥";
+      sub = "Hết tim rồi! Xem lại các câu sai và thử thách lại nhé.";
+    } else {
+      title = `${session.boss.name} còn ${session.boss.curHp} HP`;
+      emoji = "⚔️";
+      sub = "Bạn đã trụ vững qua hết câu hỏi nhưng chưa hạ được boss. Thử combo cao hơn!";
+    }
+  } else if (pct >= 80) {
+    sfxWin();
+    emoji = "🏆";
+  }
+  document.getElementById("resEmoji").textContent = emoji;
+  document.getElementById("resTitle").textContent = title;
+  document.getElementById("resSub").textContent = sub;
+  document.getElementById("resScore").textContent = `${session.correct}/${total}`;
+  document.getElementById("resPct").textContent = `${pct}%`;
+  document.getElementById("resXP").textContent = `+${session.xpGained}`;
+  document.getElementById("resMaxCombo").textContent = session.maxCombo;
+
+  const retryBtn = document.getElementById("btnResRetryWrong");
+  if (session.wrongItems.length > 0) {
+    retryBtn.style.display = "inline-flex";
+    retryBtn.onclick = () => {
+      const reItems = shuffle(session.wrongItems).map(x => x.kind === "mcq" ? prepareMcq({
+        id: x.id, stage: x.stage, topic: x.topic, q: x.q, exp: x.exp,
+        opts: x.opts.map(o => o.text), ans: x.opts.findIndex(o => o.isAns)
+      }) : prepareTf({ id: x.id, stage: x.stage, title: x.title, stem: x.stem, items: x.items }));
+      startQuizSession(`Luyện lại câu sai (${reItems.length} câu)`, reItems, null);
+    };
+  } else retryBtn.style.display = "none";
+
+  updateHud();
+  showView("viewResult");
+}
+
+function normalizeEssayText(raw) {
+  const subMap = {"₀":"0","₁":"1","₂":"2","₃":"3","₄":"4","₅":"5","₆":"6","₇":"7","₈":"8","₉":"9","²":"2","³":"3","⁻":"-"};
+  let s = (raw || "").toLowerCase();
+  s = s.replace(/[₀₁₂₃₄₅₆₇₈₉²³⁻]/g, ch => subMap[ch] || ch);
+  s = s.replace(/,/g, ".");
+  // Join thousands separated by spaces, e.g. "2 700" -> "2700"
+  s = s.replace(/(\d)\s+(?=\d{3}\b)/g, "$1");
+  s = s.replace(/\s+/g, " ").trim();
+  return s;
+}
+
+function autoGradeEssay(es, rawText, maxScore = 1.0) {
+  const norm = normalizeEssayText(rawText);
+  const normNoSpace = norm.replace(/\s+/g, "");
+  const rubric = es.rubric || [];
+  if (!rubric.length) return { score: 0, maxScore, details: [] };
+  let total = 0;
+  const details = rubric.map(item => {
+    const scaled = Math.round(item.pts * maxScore * 1000) / 1000;
+    const ok = item.groups.every(alts =>
+      alts.some(tok => {
+        const t = normalizeEssayText(tok);
+        const tNo = t.replace(/\s+/g, "");
+        return norm.includes(t) || normNoSpace.includes(tNo);
+      })
+    );
+    if (ok) total += scaled;
+    return { label: item.label, pts: scaled, ok };
+  });
+  return { score: Math.min(maxScore, Math.round(total * 100) / 100), maxScore, details };
+}
+
+function renderGradeHtml(res) {
+  const maxS = typeof res.maxScore === "number" ? res.maxScore : 1.0;
+  const rows = res.details.map(d =>
+    `<div style="margin:3px 0;">${d.ok ? "✅" : "❌"} <span>${d.label}</span> <strong style="color:${d.ok ? "#6ee7b7" : "#fda4af"};">(${d.ok ? "+" + d.pts.toFixed(2) : "0.00"}đ / ${d.pts.toFixed(2)}đ)</strong></div>`
+  ).join("");
+  return `<div style="font-weight:800; margin-bottom:6px;">Điểm tự động: <span class="grad-text">${res.score.toFixed(2)} / ${maxS.toFixed(2)} điểm</span></div>${rows}`;
+}
+
+function renderEssays() {
+  stopTimer();
+  const list = document.getElementById("essayList");
+  list.innerHTML = "";
+  DATA.essays.forEach(es => {
+    const done = !!currentUser.data.essayOk[es.id];
+    const box = document.createElement("div");
+    box.className = "stage-card";
+    box.style.borderColor = done ? "rgba(16,185,129,0.5)" : "var(--border)";
+    box.innerHTML = `
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
+        <h4 class="stage-title">${es.title}</h4>
+        <span class="badge ${done ? "emerald" : "amber"}">${done ? "ĐÃ HOÀN TẤT" : "TỰ LUẬN"}</span>
+      </div>
+      <div style="white-space:pre-line; font-size:14.5px; line-height:1.55;">${es.prompt}</div>
+      <textarea rows="3" placeholder="Ghi nháp ý tưởng hoặc lời giải của bạn trước khi xem gợi ý/đáp án..." style="width:100%; border-radius:10px; border:1px solid var(--border); background:#07131d; color:var(--text); padding:10px; font-size:13.5px;"></textarea>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm btn-amber btn-grade">⚡ Chấm điểm tự động</button>
+        <button class="btn btn-sm btn-ghost btn-hint">💡 Gợi ý tư duy mở</button>
+        <button class="btn btn-sm btn-primary btn-ans">📖 Đối chiếu đáp án</button>
+        <button class="btn btn-sm btn-ghost btn-done">${done ? "✓ Đã đánh dấu xong" : "○ Đánh dấu đã nắm"}</button>
+      </div>
+      <div class="hint-box hidden"></div>
+      <div class="exp-box hidden grade-box"></div>
+      <div class="ans-box hidden">${es.answer}</div>
+    `;
+    const ta = box.querySelector("textarea");
+    const hBox = box.querySelector(".hint-box");
+    const gBox = box.querySelector(".grade-box");
+    const aBox = box.querySelector(".ans-box");
+    const bDone = box.querySelector(".btn-done");
+    box.querySelector(".btn-grade").addEventListener("click", () => {
+      const val = ta.value.trim();
+      if (!val) { toast("Hãy nhập bài làm trước khi chấm tự động!"); return; }
+      const res = autoGradeEssay(es, val);
+      gBox.innerHTML = renderGradeHtml(res);
+      gBox.classList.remove("hidden");
+      gBox.classList.toggle("wrong", res.score < 0.5);
+      if (res.score >= 0.7) {
+        if (!currentUser.data.essayOk[es.id]) {
+          currentUser.data.essayOk[es.id] = true;
+          currentUser.data.xp += 20;
+          saveCurrentProfile();
+          updateHud();
+        }
+        sfxOk();
+      } else {
+        sfxBad();
+      }
+    });
+    box.querySelector(".btn-hint").addEventListener("click", () => {
+      hBox.innerHTML = es.hints.map((h, i) => `• <strong>Câu hỏi dẫn dắt ${i+1}:</strong> ${h}`).join("<br>");
+      hBox.classList.toggle("hidden");
+    });
+    box.querySelector(".btn-ans").addEventListener("click", () => {
+      aBox.classList.toggle("hidden");
+    });
+    bDone.addEventListener("click", () => {
+      currentUser.data.essayOk[es.id] = true;
+      currentUser.data.xp += done ? 0 : 20;
+      saveCurrentProfile();
+      sfxOk();
+      toast(`Đã ghi nhận hoàn tất ${es.title}`);
+      renderEssays();
+    });
+    list.appendChild(box);
+  });
+  showView("viewEssay");
+}
+
+function launchMockExam() {
+  const mcqs = shuffle(DATA.mcqs).slice(0, 16).map(prepareMcq);
+  const tfs = shuffle(DATA.tfs).slice(0, 3).map(prepareTf);
+  const chemEssays = shuffle(DATA.essays.filter(e => ["essay_9","essay_10","essay_11","essay_12"].includes(e.id)));
+  const calcEssays = shuffle(DATA.essays.filter(e => ["essay_13","essay_14","essay_15"].includes(e.id)));
+  const appEssay = DATA.essays.find(e => e.id === "essay_16");
+  const mockEssays = [chemEssays[0], chemEssays[1], calcEssays[0], appEssay].filter(Boolean).map((es, i) => ({ ...es, _subject: i < 2 ? "Hoá học" : "Vật lí", _maxPts: i < 2 ? 1.0 : 0.5 }));
+  const state = { mcqAns: {}, tfAns: {}, graded: false };
+  const host = document.getElementById("mockContent");
+  host.innerHTML = "";
+
+  const head = document.createElement("div");
+  head.innerHTML = `
+    <h2 style="margin:0 0 4px;">Đề Thi Thử Cuối HK1 · KHTN 8</h2>
+    <div style="font-size:13px; color:var(--muted);">Thí sinh: <strong>${currentUser.data.name}</strong> · Lớp: <strong>${currentUser.data.cls}</strong> · Thời gian: 60 phút</div>
+  `;
+  host.appendChild(head);
+
+  const p1 = document.createElement("div");
+  p1.innerHTML = `<div class="exam-sec-title">PHẦN I. TRẮC NGHIỆM NHIỀU LỰA CHỌN (16 câu — 4,0 điểm)</div>`;
+  const letters = ["A","B","C","D"];
+  mcqs.forEach((q, qi) => {
+    const card = document.createElement("div");
+    card.className = "stage-card";
+    card.style.marginBottom = "10px";
+    card.innerHTML = `<div style="font-weight:600; font-size:14.5px; white-space:pre-line;">Câu ${qi+1}. ${q.q}</div>`;
+    const grid = document.createElement("div");
+    grid.className = "grid grid-2";
+    grid.style.gap = "8px";
+    q.opts.forEach((op, oi) => {
+      const b = document.createElement("button");
+      b.className = "opt";
+      b.style.padding = "9px 11px";
+      b.style.fontSize = "13.5px";
+      b.innerHTML = `<span class="opt-key">${letters[oi]}</span><span>${op.text}</span>`;
+      b.addEventListener("click", () => {
+        if (state.graded) return;
+        state.mcqAns[qi] = oi;
+        grid.querySelectorAll(".opt").forEach(x => x.classList.remove("selected"));
+        b.classList.add("selected");
+      });
+      grid.appendChild(b);
+    });
+    card.appendChild(grid);
+    card.dataset.mqi = qi;
+    p1.appendChild(card);
+  });
+  host.appendChild(p1);
+
+  const p2 = document.createElement("div");
+  p2.innerHTML = `<div class="exam-sec-title">PHẦN II. TRẮC NGHIỆM ĐÚNG SAI (3 câu — 3,0 điểm)</div>`;
+  const sLetters = ["a","b","c","d"];
+  tfs.forEach((t, ti) => {
+    const card = document.createElement("div");
+    card.className = "stage-card";
+    card.style.marginBottom = "10px";
+    card.innerHTML = `<div style="font-weight:600; font-size:14.5px;">Câu ${ti+1}. ${t.stem}</div>`;
+    t.items.forEach((it, si) => {
+      const row = document.createElement("div");
+      row.className = "tf-item";
+      row.innerHTML = `
+        <div class="tf-text"><strong>${sLetters[si]})</strong> ${it.text}</div>
+        <div class="tf-btns">
+          <button class="tf-btn" data-val="true">Đúng</button>
+          <button class="tf-btn" data-val="false">Sai</button>
+        </div>
+        <div class="tf-exp hidden"></div>
+      `;
+      row.querySelectorAll(".tf-btn").forEach(tb => {
+        tb.addEventListener("click", () => {
+          if (state.graded) return;
+          const v = tb.dataset.val === "true";
+          state.tfAns[`${ti}_${si}`] = v;
+          row.querySelectorAll(".tf-btn").forEach(x => x.classList.remove("active-t","active-f"));
+          tb.classList.add(v ? "active-t" : "active-f");
+        });
+      });
+      row.dataset.key = `${ti}_${si}`;
+      card.appendChild(row);
+    });
+    p2.appendChild(card);
+  });
+  host.appendChild(p2);
+
+  const p3 = document.createElement("div");
+  p3.innerHTML = `<div class="exam-sec-title">PHẦN III. TỰ LUẬN TỰ ĐỘNG CHẤM (2 câu Hoá × 1,0đ + 2 câu Lí × 0,5đ — Tổng 3,0 điểm)</div>`;
+  const mockEssayInputs = [];
+  mockEssays.forEach((es, ei) => {
+    const card = document.createElement("div");
+    card.className = "stage-card";
+    card.style.marginBottom = "10px";
+    card.innerHTML = `
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center;">
+        <strong>Bài ${ei+1} · [${es._subject}] (${es._maxPts.toFixed(1).replace(".",",")} điểm) · ${es.title}</strong>
+        <button class="btn btn-sm btn-ghost btn-mock-hint" type="button">💡 Gợi ý mở</button>
+      </div>
+      <div style="white-space:pre-line; font-size:14px; line-height:1.5;">${es.prompt}</div>
+      <textarea rows="4" placeholder="Trình bày lời giải chi tiết của bạn (có thể gõ CO2, H2O, D = m/V, 2700 kg/m3...)..." style="width:100%; border-radius:10px; border:1px solid var(--border); background:#07131d; color:var(--text); padding:10px; font-size:13.5px;"></textarea>
+      <div class="hint-box hidden"></div>
+      <div class="exp-box hidden mock-es-grade"></div>
+      <div class="ans-box hidden mock-es-ans">${es.answer}</div>
+    `;
+    const hBox = card.querySelector(".hint-box");
+    card.querySelector(".btn-mock-hint").addEventListener("click", () => {
+      hBox.innerHTML = es.hints.map((h, i) => `• <strong>Câu hỏi dẫn dắt ${i+1}:</strong> ${h}`).join("<br>");
+      hBox.classList.toggle("hidden");
+    });
+    mockEssayInputs.push({ es, card, ta: card.querySelector("textarea"), gBox: card.querySelector(".mock-es-grade"), aBox: card.querySelector(".mock-es-ans") });
+    p3.appendChild(card);
+  });
+  host.appendChild(p3);
+
+  const footer = document.createElement("div");
+  footer.className = "nav-footer";
+  const btnSub = document.createElement("button");
+  btnSub.className = "btn btn-amber";
+  btnSub.textContent = "📝 Nộp bài & Chấm điểm toàn bài (10,0 điểm)";
+  const scoreBox = document.createElement("div");
+  scoreBox.id = "mockScoreBox";
+  scoreBox.style.fontWeight = "700";
+  footer.appendChild(btnSub);
+  footer.appendChild(scoreBox);
+  host.appendChild(footer);
+
+  function grade() {
+    if (state.graded) return;
+    state.graded = true;
+    stopTimer();
+    let mcqRight = 0;
+    p1.querySelectorAll("[data-mqi]").forEach(card => {
+      const qi = Number(card.dataset.mqi);
+      const q = mcqs[qi];
+      const pick = state.mcqAns[qi];
+      const btns = card.querySelectorAll(".opt");
+      btns.forEach((b, oi) => {
+        b.disabled = true;
+        if (q.opts[oi].isAns) b.classList.add("correct");
+        else if (oi === pick) b.classList.add("wrong");
+      });
+      if (pick !== undefined && q.opts[pick].isAns) mcqRight++;
+    });
+    let tfPts = 0;
+    tfs.forEach((t, ti) => {
+      let okCnt = 0;
+      t.items.forEach((it, si) => {
+        const key = `${ti}_${si}`;
+        const row = p2.querySelector(`[data-key="${key}"]`);
+        const pick = state.tfAns[key];
+        const ok = pick === it.ans;
+        if (ok) okCnt++;
+        row.querySelectorAll(".tf-btn").forEach(x => x.disabled = true);
+        const exp = row.querySelector(".tf-exp");
+        exp.classList.remove("hidden");
+        exp.innerHTML = `${ok ? "✅" : "❌"} Đáp án: <strong>${it.ans ? "Đúng" : "Sai"}</strong>. ${it.exp}`;
+      });
+      if (okCnt === 4) tfPts += 1.0;
+      else if (okCnt === 3) tfPts += 0.5;
+      else if (okCnt === 2) tfPts += 0.25;
+      else if (okCnt === 1) tfPts += 0.1;
+    });
+    const mcqPts = mcqRight * 0.25;
+    let essayPts = 0;
+    mockEssayInputs.forEach(item => {
+      item.ta.disabled = true;
+      const res = autoGradeEssay(item.es, item.ta.value, item.es._maxPts || 1.0);
+      essayPts += res.score;
+      item.gBox.innerHTML = renderGradeHtml(res);
+      item.gBox.classList.remove("hidden");
+      item.gBox.classList.toggle("wrong", res.score < (res.maxScore || 1.0) * 0.5);
+      item.aBox.classList.remove("hidden");
+    });
+    const totalAll = Math.round((mcqPts + tfPts + essayPts) * 100) / 100;
+    scoreBox.innerHTML = `Tổng điểm: <span class="grad-text" style="font-size:19px;">${totalAll.toFixed(2)} / 10,00</span> (TN: ${mcqPts.toFixed(2)}/4đ · Đ/S: ${tfPts.toFixed(2)}/3đ · TL: ${essayPts.toFixed(2)}/3đ)`;
+    btnSub.disabled = true;
+    currentUser.data.xp += Math.round(totalAll * 10);
+    saveCurrentProfile();
+    updateHud();
+    sfxWin();
+  }
+
+  btnSub.addEventListener("click", grade);
+  startTimer(60 * 60, () => { toast("Hết giờ làm bài! Hệ thống tự động chấm."); grade(); });
+  showView("viewMock");
+}
+
+// Wire events
+document.getElementById("btnEnter").addEventListener("click", () => {
+  const name = document.getElementById("inpName").value.trim();
+  const cls = document.getElementById("inpClass").value.trim();
+  const err = document.getElementById("loginErr");
+  if (name.length < 2) { err.textContent = "Vui lòng nhập họ và tên hợp lệ."; return; }
+  if (cls.length < 2) { err.textContent = "Vui lòng nhập lớp (ví dụ: 8A1)."; return; }
+  err.textContent = "";
+  currentUser = ensureProfile(name, cls);
+  renderLobby();
+});
+["inpName","inpClass"].forEach(id => {
+  document.getElementById(id).addEventListener("keydown", e => {
+    if (e.key === "Enter") document.getElementById("btnEnter").click();
+  });
+});
+document.getElementById("btnSwitchUser").addEventListener("click", () => { stopTimer(); currentUser = null; updateHud(); showView("viewLogin"); });
+document.getElementById("btnHome").addEventListener("click", () => { if (currentUser) renderLobby(); });
+document.getElementById("btnQuizBack").addEventListener("click", () => renderLobby());
+document.getElementById("btnEssayBack").addEventListener("click", () => renderLobby());
+document.getElementById("btnMockBack").addEventListener("click", () => renderLobby());
+document.getElementById("btnResLobby").addEventListener("click", () => renderLobby());
+document.getElementById("btnResReplay").addEventListener("click", () => { if (lastReplayFn) lastReplayFn(); else renderLobby(); });
+document.getElementById("btnStartFull").addEventListener("click", () => launchStage(STAGES.find(s => s.type === "full")));
+document.getElementById("btnStartMock").addEventListener("click", () => launchMockExam());
+document.getElementById("btnSound").addEventListener("click", () => {
+  soundOn = !soundOn;
+  document.getElementById("btnSound").textContent = soundOn ? "🔊" : "🔇";
+  toast(soundOn ? "Đã bật âm thanh" : "Đã tắt âm thanh");
+});
+</script>
+</body>
+</html>
